@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>배랩 · 배원규 — 식물성 엑소좀 스킨부스터의 과학</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@300;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf8f3; --bg2:#f1ede2; --cream:#fffdf8; --ink:#23271f;
+    --sage:#5c7b5a; --emerald:#2f5d3f; --forest:#15301f;
+    --gold:#b58b46; --gold-soft:#e8d9b8; --line:#e0dac9; --muted:#736f60;
+    --shadow:0 24px 60px -34px rgba(21,48,31,.45); --shadow-sm:0 10px 30px -20px rgba(21,48,31,.4);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:'Noto Sans KR','Helvetica Neue',Arial,sans-serif;font-weight:300;line-height:1.78;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 30px}
+  ::selection{background:var(--sage);color:#fff}
+  h1,h2,h3{font-family:'Noto Serif KR',serif}
+
+  /* LANGUAGE SWITCHER */
+  .lang-switch{position:fixed;top:16px;right:16px;z-index:999;display:flex;gap:4px;
+    background:rgba(255,253,248,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(181,139,70,.4);border-radius:40px;padding:5px;box-shadow:0 8px 24px -10px rgba(21,48,31,.4)}
+  .lang-btn{border:none;background:transparent;cursor:pointer;border-radius:30px;
+    padding:6px 11px;font-family:'Space Grotesk',monospace;font-size:.74rem;font-weight:500;
+    color:var(--muted);display:flex;align-items:center;gap:5px;transition:all .18s;line-height:1}
+  .lang-btn .flag{font-size:1rem}
+  .lang-btn:hover{background:var(--bg2);color:var(--emerald)}
+  .lang-btn.active{background:var(--forest);color:#e8d9b8}
+  @media(max-width:520px){.lang-btn{padding:6px 8px;font-size:.68rem}.lang-btn .flag{font-size:.9rem}}
+
+  /* HERO */
+  header.hero{position:relative;overflow:hidden;color:var(--cream);
+    background:radial-gradient(130% 100% at 85% 0%, #2f5d3f 0%, #15301f 70%);padding:96px 0 86px}
+  header.hero::after{content:"";position:absolute;inset:0;opacity:.4;
+    background:radial-gradient(circle at 20% 80%, rgba(181,139,70,.22), transparent 45%),
+               radial-gradient(circle at 75% 30%, rgba(124,167,121,.18), transparent 40%)}
+  .vesicles{position:absolute;inset:0;z-index:1;opacity:.5}
+  .ves{position:absolute;border-radius:50%;border:1px solid rgba(232,217,184,.35);
+       background:radial-gradient(circle at 35% 30%, rgba(232,217,184,.18), transparent 70%)}
+  .v1{width:160px;height:160px;top:8%;right:12%}.v2{width:90px;height:90px;top:40%;right:30%}
+  .v3{width:54px;height:54px;top:24%;right:6%}.v4{width:120px;height:120px;bottom:8%;right:20%}
+  .hero .wrap{position:relative;z-index:2}
+  .eyebrow{font-family:'Space Grotesk',monospace;letter-spacing:.4em;text-transform:uppercase;
+           font-size:.72rem;color:var(--gold-soft);margin-bottom:28px}
+  .hero h1{font-family:'Cormorant Garamond','Noto Serif KR',serif;font-weight:500;
+           font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.06;letter-spacing:.005em}
+  .hero h1 .kr{font-family:'Noto Serif KR',serif;font-weight:300;display:block;
+               font-size:clamp(1.2rem,2.8vw,1.85rem);color:#cbe0cd;margin-top:14px;letter-spacing:-.01em}
+  .hero p.intro{margin-top:28px;max-width:640px;font-size:1.08rem;color:#dde8de;font-weight:300}
+  .credos{display:flex;flex-wrap:wrap;gap:26px;margin-top:40px}
+  .credo{border-left:2px solid var(--gold);padding-left:14px}
+  .credo b{display:block;font-family:'Space Grotesk',monospace;font-size:1.4rem;color:#fff;font-weight:500;line-height:1.1}
+  .credo span{font-size:.8rem;color:#a9c2ac}
+
+  section{padding:80px 0;border-bottom:1px solid var(--line)}
+  .sec-head{margin-bottom:38px}
+  .sec-no{font-family:'Space Grotesk',monospace;color:var(--gold);font-size:.82rem;letter-spacing:.22em}
+  .sec-head h2{font-size:clamp(1.7rem,3.6vw,2.5rem);color:var(--emerald);font-weight:700;margin-top:8px;letter-spacing:-.01em}
+  .lead{font-size:1.06rem;color:#3a3d33;max-width:780px}
+  .lead strong{color:var(--emerald);font-weight:700}
+
+  .profile{display:grid;grid-template-columns:1fr 1.4fr;gap:36px;align-items:start;margin-top:8px}
+  .pcard{background:var(--cream);border-radius:18px;padding:32px;box-shadow:var(--shadow);border-top:4px solid var(--sage)}
+  .pcard .name{font-family:'Noto Serif KR',serif;font-size:1.7rem;font-weight:700;color:var(--forest)}
+  .pcard .role{color:var(--sage);font-weight:500;margin-bottom:18px;font-size:.95rem}
+  .pcard ul{list-style:none}
+  .pcard li{padding:9px 0 9px 22px;position:relative;border-top:1px dashed var(--line);font-size:.93rem}
+  .pcard li:first-child{border-top:none}
+  .pcard li::before{content:"";position:absolute;left:0;top:17px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  .domains h3{font-size:1.15rem;color:var(--emerald);margin-bottom:6px;font-weight:700}
+  .domain-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  .dom{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow-sm)}
+  .dom .ic{font-family:'Space Grotesk',monospace;color:var(--gold);font-size:.78rem;letter-spacing:.1em}
+  .dom h4{font-weight:700;font-size:1rem;margin:6px 0 4px;color:var(--ink)}
+  .dom p{font-size:.86rem;color:var(--muted)}
+
+  .arc{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:18px;position:relative}
+  .arc-step{background:var(--cream);padding:28px 24px;box-shadow:var(--shadow-sm);position:relative}
+  .arc-step:nth-child(1){border-radius:16px 0 0 16px;border-top:4px solid #8aa886}
+  .arc-step:nth-child(2){border-top:4px solid var(--sage)}
+  .arc-step:nth-child(3){border-radius:0 16px 16px 0;border-top:4px solid var(--emerald)}
+  .arc-step .yr{font-family:'Space Grotesk',monospace;color:var(--gold);font-size:.78rem;letter-spacing:.05em}
+  .arc-step h4{font-size:1.08rem;color:var(--forest);margin:8px 0 8px;font-weight:700}
+  .arc-step p{font-size:.88rem;color:var(--muted)}
+  .arc-step::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);
+                   color:var(--gold);font-size:1.3rem;z-index:5;background:var(--bg);padding:2px}
+  .arc-step:last-child::after{display:none}
+
+  .tbl{width:100%;border-collapse:collapse;margin-top:18px;background:var(--cream);
+       box-shadow:var(--shadow);border-radius:14px;overflow:hidden;font-size:.92rem}
+  .tbl thead th{background:var(--forest);color:#e7f0e8;text-align:left;padding:14px 16px;font-weight:500;font-size:.82rem;letter-spacing:.02em}
+  .tbl td{padding:13px 16px;border-top:1px solid var(--line);vertical-align:top}
+  .tbl tbody tr:nth-child(even){background:#f7f4ec}
+  .tbl .jour{font-weight:700;color:var(--emerald)}
+  .tbl .cite{font-family:'Space Grotesk',monospace;color:var(--gold);white-space:nowrap;font-size:.85rem}
+  .badge{display:inline-block;font-size:.68rem;font-family:'Space Grotesk',monospace;padding:2px 8px;border-radius:18px;background:var(--gold-soft);color:#7a5a1f;margin-left:4px}
+
+  .pillars{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
+  .pillar{background:linear-gradient(160deg,var(--cream),#f4f0e6);border-radius:18px;padding:32px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .pillar .tag{font-family:'Space Grotesk',monospace;font-size:.74rem;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+  .pillar h3{font-size:1.35rem;color:var(--forest);margin:10px 0 12px;font-weight:700}
+  .pillar p{font-size:.94rem;color:#43463b}
+  .pillar .num{position:absolute;top:18px;right:26px;font-family:'Cormorant Garamond',serif;
+               font-size:4.5rem;color:rgba(92,123,90,.14);font-weight:600;line-height:1}
+
+  .tech{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:18px}
+  .tcard{background:var(--cream);border-radius:14px;padding:24px;box-shadow:var(--shadow-sm);border-left:4px solid var(--sage)}
+  .tcard h4{color:var(--emerald);font-weight:700;font-size:1.02rem;margin-bottom:8px;font-family:'Noto Serif KR',serif}
+  .tcard p{font-size:.87rem;color:var(--muted)}
+
+  .sci{display:grid;grid-template-columns:1.3fr 1fr;gap:34px;align-items:center;margin-top:8px}
+  .sci-points{list-style:none}
+  .sci-points li{padding:12px 0 12px 30px;position:relative;border-top:1px solid var(--line)}
+  .sci-points li:first-child{border-top:none}
+  .sci-points li::before{content:"●";position:absolute;left:0;top:11px;color:var(--sage);font-size:.7rem}
+  .sci-points b{color:var(--emerald)}
+  .ves-fig{background:radial-gradient(circle at 50% 45%, #f4f0e6, #e8e1d0);border-radius:20px;padding:30px;box-shadow:var(--shadow-sm)}
+
+  .product{background:linear-gradient(155deg,#15301f,#2f5d3f);color:var(--cream);border-radius:22px;padding:46px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .product::before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;border:1px solid rgba(232,217,184,.25);right:-80px;top:-80px}
+  .product::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;border:1px solid rgba(232,217,184,.2);right:30px;bottom:-50px}
+  .product .tag{font-family:'Space Grotesk',monospace;letter-spacing:.2em;color:var(--gold-soft);font-size:.76rem;text-transform:uppercase}
+  .product h3{font-family:'Cormorant Garamond','Noto Serif KR',serif;font-size:2.4rem;font-weight:500;margin:10px 0 4px}
+  .product h3 .kr{display:block;font-family:'Noto Serif KR',serif;font-size:1.25rem;font-weight:300;color:#cbe0cd;margin-top:6px}
+  .product p{color:#d6e3d8;max-width:620px;margin-top:14px;position:relative;z-index:2}
+  .prom{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px;position:relative;z-index:2}
+  .prom span{border:1px solid rgba(232,217,184,.4);color:#e8d9b8;padding:8px 16px;border-radius:30px;font-size:.85rem}
+
+  .callout{background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--gold);
+           border-radius:10px;padding:18px 22px;margin-top:26px;font-size:.88rem;color:#4a4d40}
+  .callout b{color:#8a6520}
+  .sources{font-size:.82rem;color:var(--muted)}
+  .sources li{margin:7px 0}
+  footer{background:var(--forest);color:#9db49f;padding:46px 0;text-align:center;font-size:.82rem}
+  footer .big{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:#e8d9b8;letter-spacing:.04em}
+
+  /* TIMELINE */
+  .tl{position:relative;margin-top:26px;padding-left:8px}
+  .tl::before{content:"";position:absolute;left:7px;top:6px;bottom:8px;width:2px;background:linear-gradient(var(--sage),var(--gold))}
+  .tl-item{position:relative;padding:0 0 28px 30px}
+  .tl-item::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--sage);box-shadow:0 0 0 4px rgba(92,123,90,.12)}
+  .tl-item.key::before{background:var(--gold);border-color:var(--gold)}
+  .tl-date{font-family:'Space Grotesk',monospace;font-weight:500;color:var(--gold);font-size:.88rem;letter-spacing:.03em}
+  .tl-item h4{font-family:'Noto Serif KR',serif;font-weight:700;font-size:1.06rem;margin:3px 0 4px;color:var(--forest)}
+  .tl-item p{font-size:.92rem;color:var(--muted)}
+  .tl-item .ev-tag{display:inline-block;font-family:'Space Grotesk',monospace;font-size:.66rem;
+    background:var(--gold-soft);color:#7a5a1f;padding:2px 8px;border-radius:14px;margin-left:6px;vertical-align:middle}
+
+  /* FILTER SECTION */
+  .filter-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin-top:8px}
+  .filter-fig{background:linear-gradient(165deg,#15301f,#2f5d3f);border-radius:20px;padding:30px 26px;box-shadow:var(--shadow)}
+  .filter-fig .cap{font-family:'Space Grotesk',monospace;font-size:.72rem;color:var(--gold-soft);letter-spacing:.08em;text-align:center;margin-top:14px}
+  .filter-fig .cap b{color:#fff;font-weight:500}
+  .bridge{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:stretch;margin-top:22px}
+  .bridge .b-box{background:var(--cream);padding:22px 24px;box-shadow:var(--shadow-sm)}
+  .bridge .b-box:first-child{border-radius:14px 0 0 14px;border-left:4px solid var(--gold)}
+  .bridge .b-box:last-child{border-radius:0 14px 14px 0;border-left:4px solid var(--emerald)}
+  .bridge .b-box .lbl{font-family:'Space Grotesk',monospace;font-size:.72rem;letter-spacing:.06em;color:var(--gold)}
+  .bridge .b-box h4{font-size:1.05rem;color:var(--forest);margin:6px 0 6px;font-weight:700}
+  .bridge .b-box p{font-size:.85rem;color:var(--muted)}
+  .bridge .arrow{display:flex;align-items:center;justify-content:center;background:var(--bg2);padding:0 16px;font-size:1.4rem;color:var(--gold)}
+  .trans{background:linear-gradient(160deg,#f4f0e6,#ece6d6);border-radius:18px;padding:30px 32px;margin-top:24px;box-shadow:var(--shadow-sm);border-left:5px solid var(--gold)}
+  .trans .h{font-family:'Noto Serif KR',serif;font-weight:700;color:var(--emerald);font-size:1.15rem;margin-bottom:8px}
+  .trans p{font-size:.95rem;color:#43463b}
+  .trans .firstbadge{display:inline-block;font-family:'Space Grotesk',monospace;font-size:.72rem;letter-spacing:.06em;background:var(--forest);color:#e8d9b8;padding:4px 12px;border-radius:20px;margin-bottom:12px}
+  .mems-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .mems-tags span{font-family:'Space Grotesk',monospace;font-size:.74rem;background:var(--bg2);color:var(--emerald);border:1px solid var(--line);padding:5px 12px;border-radius:8px}
+
+  /* EMPHASIZED TRANSPARENCY FEATURE */
+  .trans-hero{position:relative;overflow:hidden;color:var(--cream);border-radius:20px;padding:42px 46px;margin-top:28px;
+    background:radial-gradient(125% 150% at 0% 0%, #2f5d3f 0%, #15301f 72%);box-shadow:var(--shadow);border-left:6px solid var(--gold)}
+  .trans-hero::after{content:"\201C";position:absolute;right:34px;top:-18px;font-family:'Cormorant Garamond',serif;font-size:9rem;color:rgba(232,217,184,.15);line-height:1;z-index:1}
+  .trans-hero .firstbadge{position:relative;z-index:2;display:inline-block;font-family:'Space Grotesk',monospace;font-size:.74rem;letter-spacing:.14em;background:var(--gold);color:#3a2a08;padding:5px 14px;border-radius:20px;font-weight:500;margin-bottom:20px}
+  .trans-hero .tq{position:relative;z-index:2;font-family:'Noto Serif KR',serif;font-weight:700;font-size:clamp(1.3rem,2.7vw,1.85rem);line-height:1.42;color:#fff;letter-spacing:-.01em;max-width:780px}
+  .trans-hero .tq b{color:var(--gold-soft)}
+  .trans-hero .h{position:relative;z-index:2;font-family:'Noto Serif KR',serif;font-weight:500;color:#cbe0cd;font-size:1.06rem;margin-top:18px}
+  .trans-hero p{position:relative;z-index:2;font-size:.95rem;color:#dde8de;margin-top:14px;max-width:800px}
+  .trans-hero p b{color:#fff}
+  @media(max-width:640px){.trans-hero{padding:30px 26px}}
+
+  /* SPOTLIGHT TIMELINE NODE */
+  .tl-item.spotlight{background:linear-gradient(100deg,rgba(181,139,70,.16),rgba(181,139,70,0) 80%);border-radius:10px;padding-top:5px;padding-bottom:14px}
+  .tl-item.spotlight::before{box-shadow:0 0 0 5px rgba(181,139,70,.22)}
+  .tl-item.spotlight p b{color:var(--emerald)}
+
+  @media(max-width:760px){
+    .profile,.sci,.filter-grid{grid-template-columns:1fr}
+    .arc{grid-template-columns:1fr}
+    .arc-step{border-radius:16px!important}
+    .arc-step::after{content:"↓";right:50%;top:auto;bottom:-15px;transform:translateX(50%)}
+    .pillars,.domain-grid{grid-template-columns:1fr}
+    .product{padding:32px}
+    .bridge{grid-template-columns:1fr}
+    .bridge .b-box,.bridge .b-box:first-child,.bridge .b-box:last-child{border-radius:14px;border-left:4px solid var(--gold)}
+    .bridge .arrow{padding:8px;transform:rotate(90deg)}
+  }
+</style>
+</head>
+<body>
+
+<nav class="lang-switch" aria-label="Language">
+  <button class="lang-btn active" data-lang="ko" onclick="applyLang('ko')"><span class="flag">🇰🇷</span>KO</button>
+  <button class="lang-btn" data-lang="en" onclick="applyLang('en')"><span class="flag">🇺🇸</span>EN</button>
+  <button class="lang-btn" data-lang="es" onclick="applyLang('es')"><span class="flag">🇪🇸</span>ES</button>
+  <button class="lang-btn" data-lang="ru" onclick="applyLang('ru')"><span class="flag">🇷🇺</span>RU</button>
+</nav>
+
+<header class="hero">
+  <div class="vesicles"><div class="ves v1"></div><div class="ves v2"></div><div class="ves v3"></div><div class="ves v4"></div></div>
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="hero_eyebrow">The Science Behind the Skin Booster</div>
+    <h1><span data-i18n="hero_h1">Where cells learn<br>to speak again</span>
+      <span class="kr" data-i18n="hero_sub">세포의 언어를 연구한 공학자가<br>만든 식물성 엑소좀</span>
+    </h1>
+    <p class="intro" data-i18n="hero_intro">식물성 엑소좀 스킨부스터의 신뢰는 결국 "누가, 어떤 과학으로 만들었는가"에서 나옵니다. 배랩(BAE Lab)과 배원규 교수의 15년 연구가 그 답입니다 — 세포가 어떻게 신호를 주고받고 재생하는지, 그리고 그 유효성분을 어떻게 피부 속으로 전달하는지.</p>
+    <div class="credos">
+      <div class="credo"><b>SNU · Stanford</b><span data-i18n="credo1">의공학 박사 · 박사후연구</span></div>
+      <div class="credo"><b data-i18n="credo2b">Science 계열</b><span data-i18n="credo2">STM 표지 논문 (2019)</span></div>
+      <div class="credo"><b>Deep Science</b><span data-i18n="credo3">2023 과학기술대전 선정 기업</span></div>
+      <div class="credo"><b>SFDA</b><span data-i18n="credo4">식물성 엑소좀 사우디 등록</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- 01 TIMELINE -->
+<section id="timeline">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-no">01 — TIMELINE</div>
+      <h2 data-i18n="t_h2">연구실에서 식물성 엑소좀까지</h2></div>
+    <p class="lead" data-i18n="t_lead">배랩은 정부 R&D 성과(논문·특허)를 기반으로 새로운 시장을 만드는 <strong>실험실 창업(LAB Start-Up)</strong> 기업입니다. 독사 어금니 경피전달 기술에서 출발해, 지금은 <strong>식물성 엑소좀(세포외소포) 분리·정제와 전달</strong>로 영역을 넓혀가고 있습니다.</p>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-date">2017 ~</div>
+        <h4 data-i18n="tl1_h">서울시 캠퍼스타운 사업 참여</h4>
+        <p data-i18n="tl1_p">공공·대학·민간 협력 청년창업 육성 사업의 주축 중 하나로 소개됨.</p>
+      </div>
+      <div class="tl-item key">
+        <div class="tl-date">2018. 11</div>
+        <h4 data-i18n="tl2_h">(주)배랩 설립 <span class="ev-tag">FOUNDED</span></h4>
+        <p data-i18n="tl2_p">숭실대 전기공학부 배원규 교수가 이끄는 실험실 창업기업으로 설립. <b>교육부·과학기술정보통신부·숭실대학교의 지원을 받은 정부지원사업</b>으로 출발했으며, 실험실특화형 창업 1차년도 성공 창업기업 중 하나로 선정.</p>
+      </div>
+      <div class="tl-item key">
+        <div class="tl-date">2019. 08. 01</div>
+        <h4 data-i18n="tl3_h">Science Translational Medicine 표지 논문 <span class="ev-tag">SCIENCE</span></h4>
+        <p data-i18n="tl3_p">독사(유혈목이) 어금니를 모사한 마이크로니들 액상 약물전달 패치 연구가 표지 논문으로 게재. (UNIST 정훈의 교수 공동연구진)</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2019</div>
+        <h4 data-i18n="tl4_h">'언론이 주목한 10대 기초연구 지원성과' 선정</h4>
+        <p data-i18n="tl4_p">마이크로 주사기 기술이 국가 기초연구 대표 성과로 선정.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2019. 10 ~ 2020. 10</div>
+        <h4 data-i18n="tl5_h">원천기술 양산 성공 · 코스메슈티컬 '닥터배' 전개</h4>
+        <p data-i18n="tl5_p">마이크로 구조물 대량생산 체계 확보. 자연 유래 성분 기반 화장품 브랜드로 사업화 시작.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2021</div>
+        <h4 data-i18n="tl6_h">숭실대 실험실특화형 창업선도대학 성공모델 선정</h4>
+        <p data-i18n="tl6_p">배랩의 '유효성분 전달을 위한 피부흡수 촉진제' 기술이 대표 실험실 창업 성과로 인용됨.</p>
+      </div>
+      <div class="tl-item key">
+        <div class="tl-date">2021. 12</div>
+        <h4 data-i18n="tl_exo_h">대학 연구실 브랜드 'Dr. BAE Exotokine Skinbooster' 출시 <span class="ev-tag">EXOSOME</span></h4>
+        <p data-i18n="tl_exo_p">반도체 공정 기반 미세가공(필터) 기술과 줄기세포 연구를 결합해, 대학 연구실 브랜드 <b>'Dr. BAE Exotokine Skinbooster'</b>를 출시. 엑소좀 분리·정제와 경피전달을 잇는 제품화의 출발점.</p>
+      </div>
+      <div class="tl-item key spotlight">
+        <div class="tl-date">2023. 06</div>
+        <h4 data-i18n="tl7_h">식물성 엑소좀 'Dr. BAE Exotokine Skinbooster' SFDA 등록 <span class="ev-tag">EXOSOME</span></h4>
+        <p data-i18n="tl7_p">병풀 캘러스 세포외소포(EV) 제품을 사우디아라비아 식약국(SFDA)에 등록. <b>정제 설비를 공개하지 않는 업계 관행과 달리, 분리·정제용 마이크로·나노 이중 필터의 실물 사진을 언론에 직접 공개.</b></p>
+      </div>
+      <div class="tl-item key">
+        <div class="tl-date">2023. 11</div>
+        <h4 data-i18n="tl8_h">2023 대한민국 과학기술대전 '딥사이언스 기업' 선정 <span class="ev-tag">DEEP SCIENCE</span></h4>
+        <p data-i18n="tl8_p">경피전달 플랫폼과 리쥬버네이션(Rejuvenation) 스킨부스터를 공개. R&D 기반 도전적 창업으로 선정·소개.</p>
+      </div>
+    </div>
+    <div class="callout"><b data-i18n="note_label">주석:</b> <span data-i18n="t_note">위 연혁은 공개 보도자료와 회사 제공 정보를 바탕으로 정리했으며, 일부 시점·수치는 보도·제공 시점 기준입니다.</span></div>
+  </div>
+</section>
+
+<!-- 02 SCIENTIST -->
+<section id="scientist">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-no">02 — THE SCIENTIST</div>
+      <h2 data-i18n="s_h2">배원규 교수, 세포 재생을 설계해 온 공학자</h2></div>
+    <p class="lead" data-i18n="s_lead">배랩의 출발점은 한 사람의 연구 이력입니다. 배원규 교수는 <strong>서울대학교 의공학(Biomedical Engineering) 박사</strong>이자 <strong>미국 스탠퍼드대학 박사후연구원</strong> 출신으로, 현재 숭실대학교 전기공학부 교수로 재직 중입니다. 그의 연구는 일관되게 "세포가 환경을 어떻게 인식하고, 신호를 주고받으며, 조직을 재생하는가"를 다뤄왔습니다.</p>
+    <div class="profile">
+      <div class="pcard">
+        <div class="name" data-i18n="p_name">배원규 (Won Gyu Bae)</div>
+        <div class="role" data-i18n="p_role">숭실대학교 전기공학부 교수 · ㈜배랩 대표</div>
+        <ul>
+          <li data-i18n="p_li1">서울대학교 의공학 박사 (Biomedical Engineering)</li>
+          <li data-i18n="p_li2">미국 스탠퍼드대학교 박사후연구원 (피부 진단·치료, Bio-MEMS)</li>
+          <li data-i18n="p_li3">故 서갑양 서울대 교수(자연모사공학 대가) 연구 계보</li>
+          <li data-i18n="p_li4">대표 게재 저널: <i>Science, Nature, Science Translational Medicine, Biomaterials, Biosensors &amp; Bioelectronics</i></li>
+          <li data-i18n="p_li5">세부 전공: 자연모사공학 · MEMS / Bio-MEMS · 경피 약물전달</li>
+        </ul>
+      </div>
+      <div class="domains">
+        <h3 data-i18n="dom_h3">15년간 축적된 4개의 연구 축</h3>
+        <p style="color:var(--muted);font-size:.92rem;margin-bottom:4px" data-i18n="dom_sub">아래 네 영역은 모두 "세포–물질–전달"이라는 하나의 질문으로 연결됩니다.</p>
+        <div class="domain-grid">
+          <div class="dom"><div class="ic">STEM CELL</div><h4 data-i18n="dom1_h">줄기세포 공학</h4><p data-i18n="dom1_p">줄기세포의 구조·기능을 나노패턴으로 제어하고 조직 재생용 패치로 구현</p></div>
+          <div class="dom"><div class="ic">ECM</div><h4 data-i18n="dom2_h">세포외기질(ECM)</h4><p data-i18n="dom2_p">ECM을 모사한 미세구조로 세포의 정렬·증식·재생 신호를 유도</p></div>
+          <div class="dom"><div class="ic">SIGNALING</div><h4 data-i18n="dom3_h">세포 신호전달</h4><p data-i18n="dom3_p">전기자극·지형 단서로 세포 활성을 높이는 연구 — 엑소좀이 작동하는 바로 그 언어</p></div>
+          <div class="dom"><div class="ic">DELIVERY</div><h4 data-i18n="dom4_h">경피 전달</h4><p data-i18n="dom4_p">독사 어금니 모사 패치로 유효성분을 피부 장벽 너머로 전달</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 LINEAGE -->
+<section id="lineage">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-no">03 — RESEARCH LINEAGE</div>
+      <h2 data-i18n="l_h2">엑소좀 전문성은 갑자기 생기지 않았습니다</h2></div>
+    <p class="lead" data-i18n="l_lead">엑소좀은 본질적으로 <strong>세포가 성장인자·사이토카인을 담아 다른 세포에게 보내는 메신저</strong>입니다. 배원규 교수는 이 "세포 간 소통과 재생"을 십수 년간 연구해왔습니다. 즉, 엑소좀을 다루기 위한 생물학적 토대를 이미 갖춘 상태에서 제품을 만든 것입니다.</p>
+    <p style="color:var(--muted);font-size:.92rem;margin:18px 0 0" data-i18n="l_cap">대표 연구 성과 (Google Scholar 기준, 피인용 수)</p>
+    <table class="tbl">
+      <thead><tr><th data-i18n="th_topic">연구 주제</th><th data-i18n="th_jour">저널</th><th data-i18n="th_year">연도</th><th data-i18n="th_cite">피인용</th></tr></thead>
+      <tbody>
+        <tr><td data-i18n="l_r1">독사 어금니 모사 경피 액상 전달 패치 <span class="badge">제1저자</span></td><td class="jour">Science Translational Medicine</td><td>2019</td><td class="cite">163</td></tr>
+        <tr><td data-i18n="l_r2">전기자극 + ECM 모사 나노패턴의 세포 활성 시너지 <span class="badge">교신</span></td><td class="jour">Biosensors &amp; Bioelectronics</td><td>2020</td><td class="cite">26</td></tr>
+        <tr><td data-i18n="l_r3">세포 정렬·배향을 유도하는 ECM 모사 다중스케일 구조 <span class="badge">제1저자</span></td><td class="jour">Biomaterials</td><td>2015</td><td class="cite">66</td></tr>
+        <tr><td data-i18n="l_r4">골조직 재생용 다중스케일 줄기세포 패치</td><td class="jour">Biomaterials</td><td>2014</td><td class="cite">103</td></tr>
+        <tr><td data-i18n="l_r5">창상 치유를 위한 방향성 매트릭스 나노지형</td><td class="jour">Advanced Healthcare Materials</td><td>2017</td><td class="cite">51</td></tr>
+        <tr><td data-i18n="l_r6">그래핀 나노패턴 기반 중간엽 줄기세포(MSC) 공학</td><td class="jour">2D Materials</td><td>2016</td><td class="cite">18</td></tr>
+        <tr><td data-i18n="l_r7">피부 부착형 다기능 스마트 패치</td><td class="jour">Advanced Healthcare Materials</td><td>2018</td><td class="cite">241</td></tr>
+        <tr><td data-i18n="l_r8">자연의 위계구조를 모사한 다중스케일 패턴 (리뷰) <span class="badge">제1저자</span></td><td class="jour">Advanced Materials (25th Anniv.)</td><td>2014</td><td class="cite">308</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><b data-i18n="interp_label">해석:</b> <span data-i18n="l_note">줄기세포·ECM·세포신호 연구(=엑소좀이 작동하는 원리)와 경피전달 연구(=엑소좀을 피부로 보내는 기술)가 한 연구자 안에서 만납니다. 이 결합이 배랩 식물성 엑소좀 스킨부스터의 과학적 정체성입니다.</span></div>
+  </div>
+</section>
+
+<!-- 04 ARC -->
+<section id="arc">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-no">04 — THE STORY ARC</div>
+      <h2 data-i18n="a_h2">연구실에서 스킨부스터까지</h2></div>
+    <div class="arc">
+      <div class="arc-step">
+        <div class="yr" data-i18n="arc1_yr">~ 2018 · 토대</div>
+        <h4 data-i18n="arc1_h">세포를 이해하다</h4>
+        <p data-i18n="arc1_p">줄기세포·ECM·세포 신호전달 연구로 "세포가 어떻게 재생 신호를 주고받는가"를 규명. 엑소좀을 다룰 생물학적 기반 확보.</p>
+      </div>
+      <div class="arc-step">
+        <div class="yr" data-i18n="arc2_yr">2018–2019 · 전달</div>
+        <h4 data-i18n="arc2_h">전달을 풀다</h4>
+        <p data-i18n="arc2_p">독사 어금니를 모사한 경피 전달 패치를 <i>Science Translational Medicine</i> 표지에 발표. 각질층을 넘어 유효성분을 보내는 기술 확보.</p>
+      </div>
+      <div class="arc-step">
+        <div class="yr" data-i18n="arc3_yr">2023 · 제품</div>
+        <h4 data-i18n="arc3_h">엑소좀을 담다</h4>
+        <p data-i18n="arc3_p">식물(병풀) 캘러스 유래 세포외소포를 고순도로 분리, 경피전달 플랫폼과 결합해 리쥬버네이션 스킨부스터로 구현.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 PILLARS -->
+<section id="pillars">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-no">05 — DUAL EXPERTISE</div>
+      <h2 data-i18n="pi_h2">스킨부스터를 완성하는 두 개의 질문</h2></div>
+    <p class="lead" data-i18n="pi_lead">좋은 스킨부스터는 <strong>"무엇을 넣는가"</strong>와 <strong>"어떻게 전달하는가"</strong>가 모두 풀려야 합니다. 배랩은 이 두 질문 모두에 자체 기술로 답합니다.</p>
+    <div class="pillars">
+      <div class="pillar"><div class="num">01</div>
+        <div class="tag" data-i18n="pi1_tag">What — 유효성분</div>
+        <h3 data-i18n="pi1_h">엑소좀</h3>
+        <p data-i18n="pi1_p">세포가 성장인자·사이토카인·핵산을 담아 보내는 50–200nm 나노 소포체. 배랩은 줄기세포 배양액에서 세포외소포(EV)를 <b>고순도로 분리·정제하는 엑소좀 필터 기술</b>을 보유합니다.</p>
+      </div>
+      <div class="pillar"><div class="num">02</div>
+        <div class="tag" data-i18n="pi2_tag">How — 전달</div>
+        <h3 data-i18n="pi2_h">경피 전달 플랫폼</h3>
+        <p data-i18n="pi2_p">독사 어금니 구조를 모사한 마이크로 구조물로 각질층을 미세하게 통과시켜, 유효성분이 피부 표면에 머무르지 않고 더 깊은 층까지 전달되도록 설계.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 TECH -->
+<section id="tech">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-no">06 — BAELAB TECHNOLOGY</div>
+      <h2 data-i18n="te_h2">배랩의 식물성 엑소좀 기술</h2></div>
+    <p class="lead" data-i18n="te_lead">배랩의 코스메슈티컬 브랜드 <strong>'닥터배(Dr.Bae)'</strong>는 <strong>병풀 캘러스 세포외소포(Centella Asiatica Callus Extracellular Vesicles)</strong>를 핵심 원료로 합니다. 엑소좀(Exosome)과 사이토카인(Cytokine)을 결합한 '엑소토카인' 콘셉트로, 그 기술력은 외부 검증으로도 확인됩니다.</p>
+    <div class="tech">
+      <div class="tcard"><h4 data-i18n="tc1_h">고순도 엑소좀 필터</h4><p data-i18n="tc1_p">줄기세포·식물 캘러스 배양액에서 세포외소포(EV)를 고순도로 분리·정제하는 자체 필터링 기술 보유.</p></div>
+      <div class="tcard"><h4 data-i18n="tc2_h">병풀 캘러스 EV</h4><p data-i18n="tc2_p">피부 친화 성분으로 잘 알려진 병풀(Centella)의 캘러스에서 유래한 식물성 세포외소포를 핵심 원료로 사용.</p></div>
+      <div class="tcard"><h4 data-i18n="tc3_h">SFDA 등록</h4><p data-i18n="tc3_p">식물성 줄기세포 기반 EV 제품을 사우디아라비아 식품의약국(SFDA)에 등록 — 해외 규제기관 진입 이력.</p></div>
+      <div class="tcard"><h4 data-i18n="tc4_h">딥사이언스 선정</h4><p data-i18n="tc4_p">2023 대한민국 과학기술대전에서 R&D 기반 도전적 창업 '딥사이언스 기업'으로 선정·소개.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 FILTER -->
+<section id="filter">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-no">07 — FROM SEMICONDUCTOR TO FILTER</div>
+      <h2 data-i18n="f_h2">반도체 미세가공 연구가, 엑소좀 필터가 되다</h2></div>
+    <p class="lead" data-i18n="f_lead">엑소좀 산업의 가장 어려운 관문은 "성분을 만드는 것"이 아니라 <strong>"세포외소포(EV)를 얼마나 순수하게 분리·정제하느냐"</strong>입니다. 배원규 교수의 연구 이력에는 이 문제를 풀 열쇠가 있었습니다 — 바로 <strong>반도체 공정 기반의 마이크로·나노 멀티스케일 미세가공</strong> 기술입니다.</p>
+    <p style="color:var(--muted);font-size:.92rem;margin:18px 0 0" data-i18n="f_cap">배 교수의 미세가공·MEMS·멀티스케일 관련 대표 연구 (Google Scholar)</p>
+    <table class="tbl">
+      <thead><tr><th data-i18n="th_topic">연구 주제</th><th data-i18n="th_jour">저널</th><th data-i18n="th_year">연도</th><th data-i18n="th_cite">피인용</th></tr></thead>
+      <tbody>
+        <tr><td data-i18n="f_r1">자연의 위계를 모사한 확장형 다중스케일 패턴 — <i>'계층(hierarchy)'의 역할</i> <span class="badge">제1저자</span></td><td class="jour">Advanced Materials (25th Anniv. Review)</td><td>2014</td><td class="cite">308</td></tr>
+        <tr><td data-i18n="f_r2">반도체 임프린팅 공정으로 제작한 마이크로 패턴 3D Si 전극</td><td class="jour">J. of Applied Electrochemistry</td><td>2018</td><td class="cite">18</td></tr>
+        <tr><td data-i18n="f_r3">독사 어금니 모사 마이크로 구조물 (반도체 공정 응용) <span class="badge">제1저자</span></td><td class="jour">Science Translational Medicine</td><td>2019</td><td class="cite">163</td></tr>
+        <tr><td data-i18n="f_r4">와이어 방전가공(WEDM) 기반 다중스케일 금속 표면 미세구조 <span class="badge">제1저자</span></td><td class="jour">ACS Applied Materials &amp; Interfaces</td><td>2012</td><td class="cite">145</td></tr>
+        <tr><td data-i18n="f_r5">롤투롤 공정용 자연모사 미세구조 연속 제작 (자외선 경화)</td><td class="jour">ACS Applied Materials &amp; Interfaces</td><td>2014</td><td class="cite">85</td></tr>
+      </tbody>
+    </table>
+    <div class="bridge">
+      <div class="b-box">
+        <div class="lbl" data-i18n="br1_lbl">RESEARCH · 연구 자산</div>
+        <h4 data-i18n="br1_h">마이크로·나노 멀티스케일 정밀가공</h4>
+        <p data-i18n="br1_p">반도체 공정·MEMS·임프린팅·방전가공으로 ㎛~㎚ 크기의 구조를 정밀하게 설계·제어해 온 경험. 독사 어금니 마이크로니들도 같은 기술 계보입니다.</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="b-box">
+        <div class="lbl" data-i18n="br2_lbl">APPLICATION · 응용</div>
+        <h4 data-i18n="br2_h">엑소좀 분리·정제용 멀티스케일 필터</h4>
+        <p data-i18n="br2_p">이 정밀가공 역량을 EV 정제 공정에 적용. 큰 입자·세포 잔해부터 미세 단백질·배지 성분까지 단계적으로 걸러내는 <b>마이크로·나노 이중(dual) 필터</b>를 자체 개발했습니다.</p>
+      </div>
+    </div>
+    <div class="filter-grid" style="margin-top:30px">
+      <div>
+        <ul class="sci-points">
+          <li data-i18n="f_p1"><b>왜 멀티스케일인가.</b> EV(50–200nm)만 남기려면 더 큰 입자와 더 작은 불순물을 양방향에서 걸러야 합니다. 단일 크기 필터로는 부족하며, <b>서로 다른 스케일의 막을 직렬로 배치</b>하는 설계가 핵심입니다.</li>
+          <li data-i18n="f_p2"><b>분리·정제 단계의 심장.</b> 이 마이크로·나노 이중 필터는 EV 원료 생산 공정 중 가장 핵심으로 꼽히는 분리·정제 단계에 직접 활용됩니다.</li>
+          <li data-i18n="f_p3"><b>고순도 지향.</b> 줄기세포·식물 캘러스 배양액에서 EV를 고순도로 분리·정제하는 자체 필터링 기술로 구현됩니다.</li>
+        </ul>
+        <div class="mems-tags"><span>Semiconductor Process</span><span>MEMS</span><span>Imprinting</span><span>Multiscale Hierarchy</span><span>Micro·Nano Dual Filter</span></div>
+      </div>
+      <div class="filter-fig">
+        <svg viewBox="0 0 280 230" xmlns="http://www.w3.org/2000/svg">
+          <defs><radialGradient id="g" cx="40%" cy="35%"><stop offset="0%" stop-color="#bcd6bb"/><stop offset="100%" stop-color="#5c7b5a"/></radialGradient></defs>
+          <text x="140" y="18" text-anchor="middle" font-family="Noto Serif KR" font-size="10" fill="#cbe0cd" data-i18n-svg="svg_in">배양액 (EV + 불순물)</text>
+          <circle cx="95" cy="34" r="9" fill="#7c9b79"/><circle cx="140" cy="36" r="6" fill="#e8d9b8"/>
+          <circle cx="180" cy="33" r="11" fill="#7c9b79"/><circle cx="120" cy="40" r="4" fill="#fffdf8"/><circle cx="165" cy="42" r="5" fill="#fffdf8"/>
+          <rect x="50" y="58" width="180" height="14" rx="3" fill="none" stroke="#e8d9b8" stroke-width="1.5"/>
+          <line x1="60" y1="58" x2="60" y2="72" stroke="#e8d9b8"/><line x1="78" y1="58" x2="78" y2="72" stroke="#e8d9b8"/>
+          <line x1="96" y1="58" x2="96" y2="72" stroke="#e8d9b8"/><line x1="114" y1="58" x2="114" y2="72" stroke="#e8d9b8"/>
+          <line x1="132" y1="58" x2="132" y2="72" stroke="#e8d9b8"/><line x1="150" y1="58" x2="150" y2="72" stroke="#e8d9b8"/>
+          <line x1="168" y1="58" x2="168" y2="72" stroke="#e8d9b8"/><line x1="186" y1="58" x2="186" y2="72" stroke="#e8d9b8"/>
+          <line x1="204" y1="58" x2="204" y2="72" stroke="#e8d9b8"/><line x1="222" y1="58" x2="222" y2="72" stroke="#e8d9b8"/>
+          <text x="244" y="69" font-family="Space Grotesk" font-size="9" fill="#e8d9b8">μm</text>
+          <circle cx="120" cy="92" r="6" fill="#e8d9b8"/><circle cx="150" cy="96" r="5" fill="#fffdf8"/><circle cx="135" cy="100" r="4" fill="#e8d9b8"/><circle cx="105" cy="98" r="3" fill="#fffdf8"/>
+          <rect x="50" y="116" width="180" height="14" rx="3" fill="none" stroke="#e8d9b8" stroke-width="1.5"/>
+          <line x1="56" y1="116" x2="56" y2="130" stroke="#e8d9b8"/><line x1="66" y1="116" x2="66" y2="130" stroke="#e8d9b8"/>
+          <line x1="76" y1="116" x2="76" y2="130" stroke="#e8d9b8"/><line x1="86" y1="116" x2="86" y2="130" stroke="#e8d9b8"/>
+          <line x1="96" y1="116" x2="96" y2="130" stroke="#e8d9b8"/><line x1="106" y1="116" x2="106" y2="130" stroke="#e8d9b8"/>
+          <line x1="116" y1="116" x2="116" y2="130" stroke="#e8d9b8"/><line x1="126" y1="116" x2="126" y2="130" stroke="#e8d9b8"/>
+          <line x1="136" y1="116" x2="136" y2="130" stroke="#e8d9b8"/><line x1="146" y1="116" x2="146" y2="130" stroke="#e8d9b8"/>
+          <line x1="156" y1="116" x2="156" y2="130" stroke="#e8d9b8"/><line x1="166" y1="116" x2="166" y2="130" stroke="#e8d9b8"/>
+          <line x1="176" y1="116" x2="176" y2="130" stroke="#e8d9b8"/><line x1="186" y1="116" x2="186" y2="130" stroke="#e8d9b8"/>
+          <line x1="196" y1="116" x2="196" y2="130" stroke="#e8d9b8"/><line x1="206" y1="116" x2="206" y2="130" stroke="#e8d9b8"/>
+          <line x1="216" y1="116" x2="216" y2="130" stroke="#e8d9b8"/>
+          <text x="244" y="127" font-family="Space Grotesk" font-size="9" fill="#e8d9b8">nm</text>
+          <text x="140" y="158" text-anchor="middle" font-family="Noto Serif KR" font-size="10" fill="#cbe0cd" data-i18n-svg="svg_out">고순도 EV</text>
+          <circle cx="118" cy="178" r="7" fill="url(#g)" stroke="#e8d9b8" stroke-width="1"/>
+          <circle cx="140" cy="182" r="7" fill="url(#g)" stroke="#e8d9b8" stroke-width="1"/>
+          <circle cx="162" cy="178" r="7" fill="url(#g)" stroke="#e8d9b8" stroke-width="1"/>
+          <text x="140" y="210" text-anchor="middle" font-family="Space Grotesk" font-size="9" fill="#8aa886" letter-spacing="1">MICRO · NANO DUAL FILTER</text>
+        </svg>
+        <div class="cap" data-i18n="f_figcap"><b>마이크로·나노 이중 필터</b> 모식도 — 큰 입자→미세 불순물 순차 제거</div>
+      </div>
+    </div>
+    <div class="trans-hero">
+      <span class="firstbadge" data-i18n="tr_badge">BRAND TRANSPARENCY · 기술 투명성</span>
+      <div class="tq" data-i18n="tr_quote">정제 설비를 공개하지 않는 업계 관행과 달리, <b>필터 실물을 언론에 직접 공개한 보기 드문 브랜드</b>입니다.</div>
+      <div class="h" data-i18n="tr_h">기술에 자신 있는 브랜드는, 공정을 숨기지 않습니다.</div>
+      <p data-i18n="tr_p">엑소좀 시장은 '고순도'를 강조하면서도 정제 설비는 좀처럼 공개하지 않습니다. 배랩은 이와 달리, 분리·정제 공정의 심장인 <b>마이크로·나노 이중 필터의 실물</b>을 언론(더케이뷰티사이언스)에 직접 공개했습니다. 보이지 않던 공정을 드러내는 것 — 그것은 기술에 대한 자신감이자, 배랩이 지향하는 투명한 엑소좀 기술의 증거입니다.</p>
+    </div>
+    <div class="callout"><b data-i18n="claim_label">표기 안내:</b> <span data-i18n="f_note">필터 실물 사진 공개는 2023년 6월 보도(더케이뷰티사이언스)에 근거합니다. '보기 드문 사례'라는 표현은 정제 설비를 좀처럼 공개하지 않는 일반적 업계 관행과 대비한 서술로, 제품 효능이 아닌 '공개 행위'에 대한 것입니다. 대외 마케팅 문구는 화장품법·표시광고 심의 기준에 맞춰 별도 검수를 권장합니다.</span></div>
+  </div>
+</section>
+
+<!-- 08 INGREDIENT -->
+<section id="science">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-no">08 — THE INGREDIENT</div>
+      <h2 data-i18n="i_h2">식물성 엑소좀이란 무엇인가</h2></div>
+    <div class="sci">
+      <ul class="sci-points">
+        <li data-i18n="i_p1"><b>나노 크기의 세포 메신저.</b> 엑소좀은 약 50–200nm 크기의 인지질 이중막 소포체로, 세포와 세포 사이에서 생리활성 물질을 전달하는 운반체 역할을 합니다.</li>
+        <li data-i18n="i_p2"><b>높은 생체 적합성.</b> 세포막과 성분이 유사해 친화성이 높고, 내용물을 보호하며 운반할 수 있습니다.</li>
+        <li data-i18n="i_p3"><b>식물 캘러스 유래(PELN).</b> 식물 캘러스(미분화 세포 덩어리)에서 분리한 엑소좀 유사 소포체는 동물 유래 대비 공급 안정성·안전성 측면의 강점이 연구되고 있습니다.</li>
+        <li data-i18n="i_p4"><b>피부 연구 사례.</b> 캘러스 유래 EV에 대해 사람 피부세포(섬유아세포·각질세포)에서 증식 유도, 콜라겐 합성 촉진 등 피부 장벽·노화 관련 지표 개선이 보고된 연구들이 있습니다.</li>
+      </ul>
+      <div class="ves-fig">
+        <svg viewBox="0 0 260 240" xmlns="http://www.w3.org/2000/svg">
+          <defs><radialGradient id="g2" cx="40%" cy="35%"><stop offset="0%" stop-color="#bcd6bb"/><stop offset="100%" stop-color="#5c7b5a"/></radialGradient></defs>
+          <circle cx="130" cy="115" r="78" fill="none" stroke="#5c7b5a" stroke-width="2" stroke-dasharray="2 6"/>
+          <circle cx="130" cy="115" r="64" fill="url(#g2)" opacity=".9"/>
+          <circle cx="130" cy="115" r="64" fill="none" stroke="#15301f" stroke-width="3"/>
+          <circle cx="112" cy="98" r="7" fill="#e8d9b8"/><circle cx="150" cy="105" r="9" fill="#fffdf8"/>
+          <circle cx="125" cy="135" r="6" fill="#e8d9b8"/><circle cx="148" cy="138" r="5" fill="#fffdf8"/>
+          <circle cx="108" cy="125" r="5" fill="#fffdf8"/>
+          <text x="130" y="218" text-anchor="middle" font-family="Space Grotesk" font-size="11" fill="#5c7b5a" letter-spacing="2">EXOSOME · 50–200 nm</text>
+          <text x="130" y="92" text-anchor="middle" font-family="Noto Serif KR" font-size="9" fill="#15301f" data-i18n-svg="svg_cargo">성장인자 · 사이토카인</text>
+        </svg>
+      </div>
+    </div>
+    <div class="callout"><b data-i18n="comp_label">표현 주의(화장품 광고 컴플라이언스):</b> <span data-i18n="i_note">위 내용은 학술 연구에서 보고된 일반적 기전·결과를 정리한 것으로, 특정 제품의 치료·의학적 효능을 보증하지 않습니다. 최종 마케팅 문구는 화장품법·표시광고 심의 기준에 맞춰 별도 검수가 필요합니다.</span></div>
+  </div>
+</section>
+
+<!-- 09 PRODUCT -->
+<section id="product" style="border-bottom:none">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-no">09 — THE PRODUCT</div>
+      <h2 data-i18n="pr_h2">그래서, 이 스킨부스터입니다</h2></div>
+    <div class="product">
+      <div class="tag">Plant-Derived Exosome · Skin Booster</div>
+      <h3>Dr. BAE Exotokine Skinbooster<span class="kr" data-i18n="pr_sub">병풀 캘러스 유래 식물성 엑소좀</span></h3>
+      <p data-i18n="pr_p">세포 재생을 연구한 공학자의 시선으로 설계된 스킨부스터. 병풀 캘러스 유래 식물성 엑소좀을, 배랩의 경피전달 기술 철학과 함께 담았습니다. "무엇을 넣을지"와 "어떻게 전달할지"를 모두 자체 기술로 풀어낸 결과입니다.</p>
+      <div class="prom">
+        <span data-i18n="prom1">병풀 캘러스 EV</span>
+        <span data-i18n="prom2">고순도 엑소좀 필터</span>
+        <span data-i18n="prom3">경피전달 설계 철학</span>
+        <span data-i18n="prom4">딥사이언스 R&amp;D</span>
+        <span data-i18n="prom5">SFDA 등록 기술력</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section style="border-bottom:none;padding-top:20px">
+  <div class="wrap">
+    <div class="sec-no" style="margin-bottom:12px" data-i18n="src_title">출처 · REFERENCES</div>
+    <ul class="sources">
+      <li data-i18n="src1">· 배원규 교수 Google Scholar 연구 목록 (줄기세포·ECM·세포신호·경피전달 분야 게재 논문)</li>
+      <li data-i18n="src2">· THE K BEAUTY SCIENCE, 「배랩, 식물성 줄기세포 기반 엑소좀 화장품 중동 진출」 (2023.06) — 병풀 캘러스 EV·엑소토카인·SFDA 등록, 분리·정제용 <b>마이크로·나노 이중 필터 실제 사진 첫 공개</b></li>
+      <li data-i18n="src3">· THE K BEAUTY SCIENCE, 「배랩, 혁신적인 '경피전달 플랫폼' 눈길」 (2023.11) — 리쥬버네이션 스킨부스터·딥사이언스 기업·2023 과학대전</li>
+      <li data-i18n="src4">· 포브스코리아, 「배원규 배랩 대표 — 주사기 패러다임을 바꾼 독사 어금니」 (2021.07)</li>
+      <li data-i18n="src5">· 코스인코리아·KCI·NCBI(PMC) — 식물 캘러스 유래 엑소좀 유사 소포체(PELN) 일반 과학 자료</li>
+      <li data-i18n="src6">· 지피코리아, 「배랩, 디얼유코스메틱과 경피흡수용 화장품 사업추진 MOU」 (2023.12)</li>
+    </ul>
+    <div class="callout" style="border-left-color:var(--sage)"><b data-i18n="acc_label">정확성 안내:</b> <span data-i18n="src_note">피인용 수치는 Google Scholar 제공 기준이며 시점에 따라 변동됩니다. 일부 고피인용 논문은 스탠퍼드 등 공동연구 성과이며, 엑소좀 관련 핵심 주제는 배 교수가 제1저자·교신저자인 연구를 우선 표기했습니다. 제품 효능 문구는 화장품법 검수 후 사용을 권장합니다.</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="big">BAE Lab · Dr.Bae</div>
+    <div style="margin-top:6px" data-i18n="foot">세포의 언어를 연구하는 자연모사 바이오 공학</div>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+  en: {
+    hero_eyebrow:"The Science Behind the Skin Booster",
+    hero_h1:"Where cells learn<br>to speak again",
+    hero_sub:"Plant-derived exosomes, created by an engineer<br>who studies the language of cells",
+    hero_intro:"Trust in a plant-derived exosome skin booster ultimately comes from \"who made it, and with what science.\" The 15-year body of research behind BAE Lab and Professor Won Gyu Bae is the answer — how cells exchange signals and regenerate, and how those active ingredients are delivered into the skin.",
+    credo1:"PhD in Biomedical Eng. · Postdoc",
+    credo2b:"Science-tier",
+    credo2:"STM cover paper (2019)",
+    credo3:"2023 Korea Science & Tech Fair selection",
+    credo4:"Plant exosome registered in Saudi Arabia",
+    t_h2:"From the Lab to Plant-Derived Exosomes",
+    t_lead:"BAE Lab is a <strong>lab start-up</strong> that builds new markets on government R&D outcomes (papers and patents). Starting from snake-fang transdermal delivery technology, it is now expanding into the <strong>separation, purification, and delivery of plant-derived exosomes (extracellular vesicles)</strong>.",
+    note_label:"Note:", interp_label:"Interpretation:", claim_label:"Claim guidance:", comp_label:"Caution (cosmetics advertising compliance):", acc_label:"Accuracy note:",
+    tl1_h:"Joined the Seoul Campus Town program",
+    tl1_p:"Introduced as one of the pillars of this public–university–private youth start-up program.",
+    tl2_h:"BAE Lab Inc. founded <span class=\"ev-tag\">FOUNDED</span>",
+    tl2_p:"Founded as a lab start-up led by Professor Won Gyu Bae of Soongsil University's School of Electrical Engineering. It began as a <b>government-supported project backed by the Ministry of Education, the Ministry of Science and ICT, and Soongsil University</b>, and was selected among the first-year successful start-ups of the lab-specialized program.",
+    tl3_h:"Science Translational Medicine cover paper <span class=\"ev-tag\">SCIENCE</span>",
+    tl3_p:"Research on a snake-fang-inspired microneedle patch for liquid drug delivery was featured as a cover paper. (Joint research with Prof. Hoon-eui Jeong, UNIST)",
+    tl4_h:"Selected as a 'Top 10 Basic-Research Outcome Noted by the Press'",
+    tl4_p:"The micro-injection technology was recognized as a flagship national basic-research outcome.",
+    tl5_h:"Mass-production success · Launch of the 'Dr.Bae' cosmeceutical line",
+    tl5_p:"Secured a mass-production system for the micro-structures and began commercialization as a naturally-derived ingredient cosmetic brand.",
+    tl6_h:"Cited as a success model of Soongsil's lab-specialized start-up program",
+    tl6_p:"BAE Lab's 'skin-absorption enhancer for active-ingredient delivery' was cited as a flagship lab start-up outcome.",
+    tl_exo_h:"Launch of the university-lab brand 'Dr. BAE Exotokine Skinbooster' <span class=\"ev-tag\">EXOSOME</span>",
+    tl_exo_p:"Combining semiconductor-process-based microfabrication (filter) technology with stem-cell research, launched the university-lab brand <b>'Dr. BAE Exotokine Skinbooster.'</b> The starting point of productization linking exosome separation/purification with transdermal delivery.",
+    tl7_h:"Plant exosome 'Dr. BAE Exotokine Skinbooster' registered with SFDA <span class=\"ev-tag\">EXOSOME</span>",
+    tl7_p:"Registered a Centella callus extracellular-vesicle (EV) product with Saudi Arabia's Food and Drug Authority (SFDA). <b>Unlike the industry norm of not revealing purification equipment, it disclosed actual photos of its micro/nano dual filter for separation and purification directly to the press.</b>",
+    tl8_h:"Selected as a 'Deep Science' company at the 2023 Korea Science & Technology Fair <span class=\"ev-tag\">DEEP SCIENCE</span>",
+    tl8_p:"Unveiled its transdermal-delivery platform and Rejuvenation skin booster; recognized as an ambitious R&D-based venture.",
+    t_note:"This timeline is compiled from publicly available press releases and company-provided information; some dates and figures reflect the time of reporting or provision.",
+    s_h2:"Professor Won Gyu Bae — an engineer who has designed cell regeneration",
+    s_lead:"BAE Lab begins with one person's research record. Professor Won Gyu Bae holds a <strong>PhD in Biomedical Engineering from Seoul National University</strong> and was a <strong>postdoctoral researcher at Stanford University</strong>; he is currently a professor at Soongsil University's School of Electrical Engineering. His research has consistently addressed \"how cells perceive their environment, exchange signals, and regenerate tissue.\"",
+    p_name:"Won Gyu Bae",
+    p_role:"Professor, School of Electrical Engineering, Soongsil University · CEO, BAE Lab Inc.",
+    p_li1:"PhD in Biomedical Engineering, Seoul National University",
+    p_li2:"Postdoctoral researcher, Stanford University (skin diagnostics & therapeutics, Bio-MEMS)",
+    p_li3:"Research lineage of the late Prof. Kahp-Yang Suh of SNU (a leader in bio-inspired engineering)",
+    p_li4:"Representative journals: <i>Science, Nature, Science Translational Medicine, Biomaterials, Biosensors &amp; Bioelectronics</i>",
+    p_li5:"Specialties: bio-inspired engineering · MEMS / Bio-MEMS · transdermal drug delivery",
+    dom_h3:"Four research pillars built over 15 years",
+    dom_sub:"All four areas connect to a single question: \"cell – material – delivery.\"",
+    dom1_h:"Stem-cell engineering", dom1_p:"Controlling stem-cell structure and function with nanopatterns and realizing them as tissue-regeneration patches.",
+    dom2_h:"Extracellular matrix (ECM)", dom2_p:"Inducing cell alignment, proliferation, and regeneration signals with ECM-mimetic microstructures.",
+    dom3_h:"Cell signaling", dom3_p:"Research raising cell activity with electrical stimulation and topographical cues — the very language exosomes work in.",
+    dom4_h:"Transdermal delivery", dom4_p:"Delivering active ingredients beyond the skin barrier with snake-fang-inspired patches.",
+    l_h2:"Exosome expertise did not appear overnight",
+    l_lead:"An exosome is essentially <strong>a messenger that a cell loads with growth factors and cytokines to send to other cells</strong>. Professor Bae has studied this \"cell-to-cell communication and regeneration\" for well over a decade. In other words, the product was built on an already-established biological foundation for handling exosomes.",
+    l_cap:"Representative research (Google Scholar, citation counts)",
+    th_topic:"Research topic", th_jour:"Journal", th_year:"Year", th_cite:"Citations",
+    l_r1:"Snake-fang-inspired transdermal liquid-delivery patch <span class=\"badge\">First author</span>",
+    l_r2:"Synergy of electrical stimulation + ECM-mimetic nanopattern on cell activity <span class=\"badge\">Corresponding</span>",
+    l_r3:"ECM-mimetic multiscale structures inducing cell alignment/orientation <span class=\"badge\">First author</span>",
+    l_r4:"Multiscale stem-cell patches for bone-tissue regeneration",
+    l_r5:"Directional matrix nanotopography for wound healing",
+    l_r6:"Graphene-nanopattern-based mesenchymal stem-cell (MSC) engineering",
+    l_r7:"Multifunctional skin-adhesive smart patch",
+    l_r8:"Scalable multiscale patterns inspired by nature's hierarchy (review) <span class=\"badge\">First author</span>",
+    l_note:"Stem-cell, ECM, and cell-signaling research (= how exosomes work) and transdermal-delivery research (= how to send exosomes into skin) converge in one researcher. This convergence is the scientific identity of BAE Lab's plant-exosome skin booster.",
+    a_h2:"From the lab to a skin booster",
+    arc1_yr:"~ 2018 · Foundation", arc1_h:"Understanding cells", arc1_p:"Through stem-cell, ECM, and cell-signaling research, established how cells exchange regeneration signals — securing the biological basis for handling exosomes.",
+    arc2_yr:"2018–2019 · Delivery", arc2_h:"Solving delivery", arc2_p:"Published a snake-fang-inspired transdermal patch on the cover of <i>Science Translational Medicine</i> — securing the technology to send active ingredients past the stratum corneum.",
+    arc3_yr:"2023 · Product", arc3_h:"Loading the exosome", arc3_p:"Highly purified plant (Centella) callus-derived extracellular vesicles, combined with the transdermal-delivery platform, realized as a Rejuvenation skin booster.",
+    pi_h2:"Two questions that complete a skin booster",
+    pi_lead:"A good skin booster must solve both <strong>\"what goes in\"</strong> and <strong>\"how it is delivered.\"</strong> BAE Lab answers both with its own technology.",
+    pi1_tag:"What — active ingredient", pi1_h:"Exosome", pi1_p:"A 50–200 nm nano-vesicle that cells load with growth factors, cytokines, and nucleic acids to send out. BAE Lab holds <b>filter technology that separates and purifies extracellular vesicles (EVs) to high purity</b> from stem-cell culture media.",
+    pi2_tag:"How — delivery", pi2_h:"Transdermal-delivery platform", pi2_p:"Snake-fang-inspired micro-structures gently pass through the stratum corneum so that active ingredients do not merely sit on the surface but are delivered to deeper layers.",
+    te_h2:"BAE Lab's plant-exosome technology",
+    te_lead:"BAE Lab's cosmeceutical brand <strong>'Dr.Bae'</strong> uses <strong>Centella Asiatica Callus Extracellular Vesicles</strong> as its core ingredient. Built on an 'Exotokine' concept that combines exosome and cytokine, its capability is also confirmed by external validation.",
+    tc1_h:"High-purity exosome filter", tc1_p:"Holds proprietary filtering technology that separates and purifies extracellular vesicles (EVs) to high purity from stem-cell and plant-callus culture media.",
+    tc2_h:"Centella callus EV", tc2_p:"Uses plant-derived extracellular vesicles from the callus of Centella — well known as a skin-friendly ingredient — as the core ingredient.",
+    tc3_h:"SFDA registration", tc3_p:"Registered a plant-stem-cell-based EV product with Saudi Arabia's Food and Drug Authority (SFDA) — a track record of entering an overseas regulatory body.",
+    tc4_h:"Deep Science selection", tc4_p:"Selected and featured as an R&D-based ambitious venture ('Deep Science' company) at the 2023 Korea Science & Technology Fair.",
+    f_h2:"Semiconductor microfabrication research becomes an exosome filter",
+    f_lead:"The hardest gateway in the exosome industry is not \"making the ingredient\" but <strong>\"how purely you can separate and purify the extracellular vesicles (EVs).\"</strong> Professor Bae's research record held the key to this problem — <strong>semiconductor-process-based micro/nano multiscale microfabrication</strong>.",
+    f_cap:"Prof. Bae's representative work in microfabrication, MEMS, and multiscale (Google Scholar)",
+    f_r1:"Scalable multiscale patterns inspired by nature — <i>the role of 'hierarchy'</i> <span class=\"badge\">First author</span>",
+    f_r2:"Micro-patterned 3D Si electrodes made by a semiconductor imprinting process",
+    f_r3:"Snake-fang-inspired micro-structures (semiconductor-process application) <span class=\"badge\">First author</span>",
+    f_r4:"Multiscale metallic surface microstructures via wire electrical discharge machining (WEDM) <span class=\"badge\">First author</span>",
+    f_r5:"Continuous fabrication of bio-inspired microstructures for roll-to-roll (UV-curing)",
+    br1_lbl:"RESEARCH · research asset", br1_h:"Micro/nano multiscale precision fabrication", br1_p:"Experience precisely designing and controlling µm–nm-scale structures via semiconductor processes, MEMS, imprinting, and discharge machining. The snake-fang microneedle shares this technical lineage.",
+    br2_lbl:"APPLICATION", br2_h:"Multiscale filter for exosome separation/purification", br2_p:"Applying this precision-fabrication capability to EV purification, BAE Lab developed its own <b>micro/nano dual filter</b> that sequentially screens out everything from large particles and cell debris to fine proteins and media components.",
+    f_p1:"<b>Why multiscale.</b> To keep only EVs (50–200 nm), both larger particles and smaller impurities must be filtered from both directions. A single-size filter is insufficient; the key is a design that <b>arranges membranes of different scales in series</b>.",
+    f_p2:"<b>The heart of separation/purification.</b> This micro/nano dual filter is used directly in the separation/purification step — considered the most critical stage of EV-material production.",
+    f_p3:"<b>High-purity oriented.</b> Realized by proprietary filtering technology that separates and purifies EVs to high purity from stem-cell and plant-callus culture media.",
+    f_figcap:"<b>Micro/nano dual filter</b> schematic — sequential removal from large particles to fine impurities",
+    tr_badge:"BRAND TRANSPARENCY", tr_quote:"Unlike an industry that does not reveal its purification equipment, <b>a rare brand that disclosed the actual filter directly to the press.</b>", tr_h:"A brand confident in its technology does not hide its process.", tr_p:"The exosome market emphasizes \"high purity\" yet rarely reveals the purification equipment itself. BAE Lab, by contrast, disclosed the <b>actual micro/nano dual filter</b> — the heart of its separation/purification process — directly to the press (The K Beauty Science). Revealing a previously unseen process is both an expression of confidence in the technology and proof of the transparent exosome technology BAE Lab pursues.",
+    f_note:"<b>Claim guidance:</b> The filter-photo disclosure is based on a June 2023 report (The K Beauty Science). The phrase \"a rare case\" is a description contrasted with the common industry practice of seldom revealing purification equipment, and refers to the act of disclosure rather than product efficacy. Final marketing copy is recommended for separate review against cosmetics law and advertising-review standards.",
+    i_h2:"What is a plant-derived exosome?",
+    i_p1:"<b>A nano-sized cellular messenger.</b> An exosome is a phospholipid-bilayer vesicle about 50–200 nm in size that acts as a carrier transporting bioactive substances between cells.",
+    i_p2:"<b>High biocompatibility.</b> Because its membrane and composition resemble those of cells, it has high affinity and can protect and transport its contents.",
+    i_p3:"<b>Plant-callus-derived (PELN).</b> Exosome-like vesicles isolated from plant callus (an undifferentiated cell mass) are being studied for advantages in supply stability and safety compared with animal-derived sources.",
+    i_p4:"<b>Skin research cases.</b> For callus-derived EVs, studies have reported proliferation induction in human skin cells (fibroblasts/keratinocytes) and promotion of collagen synthesis, among other improvements in skin-barrier and aging-related indicators.",
+    i_note:"The above summarizes general mechanisms and results reported in academic research and does not guarantee the therapeutic or medical efficacy of any specific product. Final marketing copy requires separate review against cosmetics law and advertising-review standards.",
+    pr_h2:"And so — this skin booster",
+    pr_sub:"Centella callus-derived plant exosome",
+    pr_p:"A skin booster designed through the eyes of an engineer who studied cell regeneration. Centella callus-derived plant exosomes, combined with BAE Lab's transdermal-delivery technology philosophy. The result of solving both \"what to put in\" and \"how to deliver it\" with in-house technology.",
+    prom1:"Centella callus EV", prom2:"High-purity exosome filter", prom3:"Transdermal-delivery design philosophy", prom4:"Deep Science R&D", prom5:"SFDA-registered capability",
+    src_title:"REFERENCES",
+    src1:"· Prof. Won Gyu Bae's Google Scholar list (papers in stem cell, ECM, cell signaling, and transdermal delivery)",
+    src2:"· THE K BEAUTY SCIENCE, \"BAE Lab enters the Middle East with a plant-stem-cell-based exosome cosmetic\" (Jun 2023) — Centella callus EV, Exotokine, SFDA registration, and the first public disclosure of actual <b>micro/nano dual filter</b> photos for separation/purification",
+    src3:"· THE K BEAUTY SCIENCE, \"BAE Lab draws attention with an innovative 'transdermal-delivery platform'\" (Nov 2023) — Rejuvenation skin booster, Deep Science company, 2023 Science Fair",
+    src4:"· Forbes Korea, \"BAE Lab CEO Won Gyu Bae — the snake fang that changed the syringe paradigm\" (Jul 2021)",
+    src5:"· Cosin Korea · KCI · NCBI (PMC) — general scientific sources on plant-callus-derived exosome-like nanovesicles (PELN)",
+    src6:"· GP Korea, \"BAE Lab signs an MOU with Dear-U Cosmetic for transdermal-absorption cosmetics\" (Dec 2023)",
+    src_note:"Citation counts are as provided by Google Scholar and vary over time. Some highly cited papers are collaborative works (e.g., at Stanford); for core exosome-related topics, studies in which Prof. Bae is first or corresponding author are listed first. Product-efficacy wording is recommended only after review under cosmetics law.",
+    foot:"Bio-inspired bioengineering that studies the language of cells",
+    svg_in:"Culture medium (EV + impurities)", svg_out:"High-purity EV", svg_cargo:"Growth factors · cytokines"
+  },
+  es: {
+    hero_eyebrow:"La ciencia detrás del skin booster",
+    hero_h1:"Donde las células<br>vuelven a hablar",
+    hero_sub:"Exosomas de origen vegetal, creados por un ingeniero<br>que estudia el lenguaje de las células",
+    hero_intro:"La confianza en un skin booster de exosomas vegetales proviene, en última instancia, de \"quién lo hizo y con qué ciencia.\" Los 15 años de investigación detrás de BAE Lab y del profesor Won Gyu Bae son la respuesta: cómo las células intercambian señales y se regeneran, y cómo esos ingredientes activos se transportan a la piel.",
+    credo1:"Doctor en Ing. Biomédica · Posdoctorado",
+    credo2b:"Nivel Science",
+    credo2:"Artículo de portada en STM (2019)",
+    credo3:"Seleccionada en la Feria de Ciencia y Tecnología de Corea 2023",
+    credo4:"Exosoma vegetal registrado en Arabia Saudí",
+    t_h2:"Del laboratorio a los exosomas vegetales",
+    t_lead:"BAE Lab es una <strong>spin-off de laboratorio</strong> que crea nuevos mercados a partir de resultados de I+D públicos (artículos y patentes). Partiendo de la tecnología de administración transdérmica inspirada en el colmillo de serpiente, hoy se expande hacia la <strong>separación, purificación y administración de exosomas vegetales (vesículas extracelulares)</strong>.",
+    note_label:"Nota:", interp_label:"Interpretación:", claim_label:"Aviso sobre afirmaciones:", comp_label:"Precaución (cumplimiento publicitario cosmético):", acc_label:"Nota de precisión:",
+    tl1_h:"Participación en el programa Seoul Campus Town",
+    tl1_p:"Presentada como uno de los pilares de este programa de emprendimiento juvenil público–universitario–privado.",
+    tl2_h:"Fundación de BAE Lab Inc. <span class=\"ev-tag\">FUNDADA</span>",
+    tl2_p:"Fundada como spin-off de laboratorio liderada por el profesor Won Gyu Bae de la Escuela de Ingeniería Eléctrica de la Universidad Soongsil. Nació como un <b>proyecto con apoyo gubernamental respaldado por el Ministerio de Educación, el Ministerio de Ciencia y TIC y la Universidad Soongsil</b>, y fue seleccionada entre las start-ups exitosas del primer año del programa especializado.",
+    tl3_h:"Artículo de portada en Science Translational Medicine <span class=\"ev-tag\">SCIENCE</span>",
+    tl3_p:"La investigación sobre un parche de microagujas inspirado en el colmillo de serpiente para administrar líquidos apareció como artículo de portada. (Investigación conjunta con el Prof. Hoon-eui Jeong, UNIST)",
+    tl4_h:"Seleccionada entre los '10 principales resultados de investigación básica destacados por la prensa'",
+    tl4_p:"La tecnología de microinyección fue reconocida como un resultado emblemático de investigación básica nacional.",
+    tl5_h:"Éxito en producción en masa · Lanzamiento de la línea cosmecéutica 'Dr.Bae'",
+    tl5_p:"Aseguró un sistema de producción en masa de las microestructuras e inició la comercialización como marca cosmética de ingredientes de origen natural.",
+    tl6_h:"Citada como modelo de éxito del programa de spin-offs de Soongsil",
+    tl6_p:"El 'potenciador de absorción cutánea para la administración de activos' de BAE Lab fue citado como resultado emblemático.",
+    tl_exo_h:"Lanzamiento de la marca de laboratorio universitario 'Dr. BAE Exotokine Skinbooster' <span class=\"ev-tag\">EXOSOMA</span>",
+    tl_exo_p:"Combinando la tecnología de microfabricación basada en procesos de semiconductores (filtro) con la investigación en células madre, lanzó la marca de laboratorio universitario <b>'Dr. BAE Exotokine Skinbooster.'</b> El punto de partida de la materialización en producto que une la separación/purificación de exosomas con la administración transdérmica.",
+    tl7_h:"Exosoma vegetal 'Dr. BAE Exotokine Skinbooster' registrado en la SFDA <span class=\"ev-tag\">EXOSOMA</span>",
+    tl7_p:"Registró un producto de vesículas extracelulares (EV) de callo de Centella ante la Autoridad de Alimentos y Medicamentos de Arabia Saudí (SFDA). <b>A diferencia de la práctica habitual del sector de no mostrar el equipo de purificación, divulgó directamente a la prensa fotos reales de su filtro dual micro/nano de separación y purificación.</b>",
+    tl8_h:"Seleccionada como empresa 'Deep Science' en la Feria de Ciencia y Tecnología de Corea 2023 <span class=\"ev-tag\">DEEP SCIENCE</span>",
+    tl8_p:"Presentó su plataforma de administración transdérmica y su skin booster Rejuvenation; reconocida como una empresa ambiciosa basada en I+D.",
+    t_note:"Esta cronología se basa en comunicados de prensa públicos e información proporcionada por la empresa; algunas fechas y cifras reflejan el momento de su publicación o suministro.",
+    s_h2:"Profesor Won Gyu Bae, un ingeniero que ha diseñado la regeneración celular",
+    s_lead:"BAE Lab comienza con la trayectoria investigadora de una persona. El profesor Won Gyu Bae es <strong>doctor en Ingeniería Biomédica por la Universidad Nacional de Seúl</strong> y fue <strong>investigador posdoctoral en la Universidad de Stanford</strong>; actualmente es profesor en la Escuela de Ingeniería Eléctrica de la Universidad Soongsil. Su investigación ha abordado de forma constante \"cómo las células perciben su entorno, intercambian señales y regeneran tejido.\"",
+    p_name:"Won Gyu Bae",
+    p_role:"Profesor, Escuela de Ingeniería Eléctrica, Universidad Soongsil · CEO de BAE Lab Inc.",
+    p_li1:"Doctorado en Ingeniería Biomédica, Universidad Nacional de Seúl",
+    p_li2:"Investigador posdoctoral, Universidad de Stanford (diagnóstico/terapia cutánea, Bio-MEMS)",
+    p_li3:"Linaje investigador del difunto prof. Kahp-Yang Suh (SNU), referente en ingeniería bioinspirada",
+    p_li4:"Revistas representativas: <i>Science, Nature, Science Translational Medicine, Biomaterials, Biosensors &amp; Bioelectronics</i>",
+    p_li5:"Especialidades: ingeniería bioinspirada · MEMS / Bio-MEMS · administración transdérmica de fármacos",
+    dom_h3:"Cuatro pilares de investigación construidos en 15 años",
+    dom_sub:"Las cuatro áreas se conectan en una sola pregunta: \"célula – material – administración.\"",
+    dom1_h:"Ingeniería de células madre", dom1_p:"Controlar la estructura y función de las células madre con nanopatrones y materializarlas en parches de regeneración tisular.",
+    dom2_h:"Matriz extracelular (MEC)", dom2_p:"Inducir señales de alineación, proliferación y regeneración celular con microestructuras que imitan la MEC.",
+    dom3_h:"Señalización celular", dom3_p:"Investigación que eleva la actividad celular con estimulación eléctrica y señales topográficas: justo el lenguaje en que actúan los exosomas.",
+    dom4_h:"Administración transdérmica", dom4_p:"Llevar los ingredientes activos más allá de la barrera cutánea con parches inspirados en el colmillo de serpiente.",
+    l_h2:"La experiencia en exosomas no surgió de la noche a la mañana",
+    l_lead:"Un exosoma es, en esencia, <strong>un mensajero que la célula carga con factores de crecimiento y citoquinas para enviarlo a otras células</strong>. El profesor Bae ha estudiado esta \"comunicación y regeneración entre células\" durante más de una década. Es decir, el producto se construyó sobre una base biológica ya consolidada para manejar exosomas.",
+    l_cap:"Investigación representativa (Google Scholar, número de citas)",
+    th_topic:"Tema de investigación", th_jour:"Revista", th_year:"Año", th_cite:"Citas",
+    l_r1:"Parche transdérmico de líquidos inspirado en el colmillo de serpiente <span class=\"badge\">Primer autor</span>",
+    l_r2:"Sinergia de estimulación eléctrica + nanopatrón que imita la MEC sobre la actividad celular <span class=\"badge\">Correspondiente</span>",
+    l_r3:"Estructuras multiescala que imitan la MEC e inducen alineación/orientación celular <span class=\"badge\">Primer autor</span>",
+    l_r4:"Parches multiescala de células madre para la regeneración de tejido óseo",
+    l_r5:"Nanotopografía de matriz direccional para la cicatrización de heridas",
+    l_r6:"Ingeniería de células madre mesenquimales (CMM) basada en nanopatrones de grafeno",
+    l_r7:"Parche inteligente multifuncional adhesivo a la piel",
+    l_r8:"Patrones multiescala escalables inspirados en la jerarquía de la naturaleza (revisión) <span class=\"badge\">Primer autor</span>",
+    l_note:"La investigación en células madre, MEC y señalización celular (= cómo actúan los exosomas) y la investigación en administración transdérmica (= cómo enviar exosomas a la piel) convergen en un mismo investigador. Esa convergencia es la identidad científica del skin booster de exosomas vegetales de BAE Lab.",
+    a_h2:"Del laboratorio a un skin booster",
+    arc1_yr:"~ 2018 · Base", arc1_h:"Entender las células", arc1_p:"Con investigación en células madre, MEC y señalización celular, se estableció cómo las células intercambian señales de regeneración, asegurando la base biológica para manejar exosomas.",
+    arc2_yr:"2018–2019 · Administración", arc2_h:"Resolver la administración", arc2_p:"Publicó un parche transdérmico inspirado en el colmillo de serpiente en la portada de <i>Science Translational Medicine</i>, asegurando la tecnología para llevar activos más allá del estrato córneo.",
+    arc3_yr:"2023 · Producto", arc3_h:"Cargar el exosoma", arc3_p:"Vesículas extracelulares de callo vegetal (Centella) altamente purificadas, combinadas con la plataforma de administración transdérmica, materializadas en un skin booster Rejuvenation.",
+    pi_h2:"Dos preguntas que completan un skin booster",
+    pi_lead:"Un buen skin booster debe resolver tanto <strong>\"qué se incorpora\"</strong> como <strong>\"cómo se administra.\"</strong> BAE Lab responde a ambas con tecnología propia.",
+    pi1_tag:"Qué — ingrediente activo", pi1_h:"Exosoma", pi1_p:"Una nanovesícula de 50–200 nm que las células cargan con factores de crecimiento, citoquinas y ácidos nucleicos para enviarla. BAE Lab posee <b>tecnología de filtrado que separa y purifica vesículas extracelulares (EV) con alta pureza</b> a partir de medios de cultivo de células madre.",
+    pi2_tag:"Cómo — administración", pi2_h:"Plataforma de administración transdérmica", pi2_p:"Microestructuras inspiradas en el colmillo de serpiente atraviesan suavemente el estrato córneo para que los activos no se queden en la superficie, sino que lleguen a capas más profundas.",
+    te_h2:"La tecnología de exosomas vegetales de BAE Lab",
+    te_lead:"La marca cosmecéutica de BAE Lab, <strong>'Dr.Bae'</strong>, usa como ingrediente principal las <strong>vesículas extracelulares de callo de Centella Asiatica</strong>. Construida sobre un concepto 'Exotokine' que combina exosoma y citoquina, su capacidad también se confirma mediante validación externa.",
+    tc1_h:"Filtro de exosomas de alta pureza", tc1_p:"Posee tecnología propia de filtrado que separa y purifica vesículas extracelulares (EV) con alta pureza a partir de medios de cultivo de células madre y de callo vegetal.",
+    tc2_h:"EV de callo de Centella", tc2_p:"Usa como ingrediente principal vesículas extracelulares vegetales del callo de Centella, bien conocida como ingrediente afín a la piel.",
+    tc3_h:"Registro SFDA", tc3_p:"Registró un producto de EV basado en células madre vegetales ante la Autoridad de Alimentos y Medicamentos de Arabia Saudí (SFDA): historial de entrada en un organismo regulador extranjero.",
+    tc4_h:"Selección Deep Science", tc4_p:"Seleccionada y presentada como empresa ambiciosa basada en I+D ('Deep Science') en la Feria de Ciencia y Tecnología de Corea 2023.",
+    f_h2:"La investigación en microfabricación de semiconductores se convierte en un filtro de exosomas",
+    f_lead:"La barrera más difícil de la industria de exosomas no es \"fabricar el ingrediente\", sino <strong>\"con qué pureza se pueden separar y purificar las vesículas extracelulares (EV).\"</strong> La trayectoria del profesor Bae tenía la clave de este problema: la <strong>microfabricación multiescala micro/nano basada en procesos de semiconductores</strong>.",
+    f_cap:"Trabajos representativos del prof. Bae en microfabricación, MEMS y multiescala (Google Scholar)",
+    f_r1:"Patrones multiescala escalables inspirados en la naturaleza — <i>el papel de la 'jerarquía'</i> <span class=\"badge\">Primer autor</span>",
+    f_r2:"Electrodos 3D de Si micropatronados fabricados con un proceso de impresión de semiconductores",
+    f_r3:"Microestructuras inspiradas en el colmillo de serpiente (aplicación de proceso de semiconductores) <span class=\"badge\">Primer autor</span>",
+    f_r4:"Microestructuras multiescala en superficies metálicas mediante mecanizado por descarga eléctrica con hilo (WEDM) <span class=\"badge\">Primer autor</span>",
+    f_r5:"Fabricación continua de microestructuras bioinspiradas para roll-to-roll (curado UV)",
+    br1_lbl:"INVESTIGACIÓN · activo", br1_h:"Fabricación de precisión multiescala micro/nano", br1_p:"Experiencia en diseñar y controlar con precisión estructuras de escala µm–nm mediante procesos de semiconductores, MEMS, impresión y mecanizado por descarga. La microaguja del colmillo de serpiente comparte este linaje técnico.",
+    br2_lbl:"APLICACIÓN", br2_h:"Filtro multiescala para separación/purificación de exosomas", br2_p:"Aplicando esta capacidad de fabricación de precisión a la purificación de EV, BAE Lab desarrolló su propio <b>filtro dual micro/nano</b> que retira secuencialmente desde partículas grandes y restos celulares hasta proteínas finas y componentes del medio.",
+    f_p1:"<b>Por qué multiescala.</b> Para conservar solo EV (50–200 nm) hay que filtrar tanto partículas más grandes como impurezas más pequeñas en ambos sentidos. Un filtro de un solo tamaño no basta; la clave es un diseño que <b>coloca membranas de distintas escalas en serie</b>.",
+    f_p2:"<b>El corazón de la separación/purificación.</b> Este filtro dual micro/nano se usa directamente en la etapa de separación/purificación, considerada la más crítica de la producción de material de EV.",
+    f_p3:"<b>Orientado a la alta pureza.</b> Se materializa con tecnología propia de filtrado que separa y purifica EV con alta pureza a partir de medios de cultivo de células madre y callo vegetal.",
+    f_figcap:"Esquema del <b>filtro dual micro/nano</b>: eliminación secuencial de partículas grandes a impurezas finas",
+    tr_badge:"TRANSPARENCIA DE MARCA", tr_quote:"A diferencia de un sector que no muestra su equipo de purificación, <b>una marca poco común que divulgó el filtro real directamente a la prensa.</b>", tr_h:"Una marca segura de su tecnología no esconde su proceso.", tr_p:"El mercado de exosomas enfatiza la \"alta pureza\" pero rara vez muestra el propio equipo de purificación. BAE Lab, en cambio, divulgó el <b>filtro dual micro/nano real</b> —el corazón de su proceso de separación/purificación— directamente a la prensa (The K Beauty Science). Mostrar un proceso antes invisible es a la vez una muestra de confianza en la tecnología y la prueba de la tecnología de exosomas transparente que persigue BAE Lab.",
+    f_note:"<b>Aviso sobre afirmaciones:</b> La divulgación de las fotos del filtro se basa en un reporte de junio de 2023 (The K Beauty Science). La expresión \"un caso poco común\" es una descripción contrastada con la práctica habitual del sector de rara vez mostrar el equipo de purificación, y se refiere al acto de divulgación, no a la eficacia del producto. Se recomienda una revisión aparte del texto publicitario final conforme a la ley cosmética y a los estándares de revisión publicitaria.",
+    i_h2:"¿Qué es un exosoma de origen vegetal?",
+    i_p1:"<b>Un mensajero celular de tamaño nanométrico.</b> El exosoma es una vesícula de bicapa fosfolipídica de unos 50–200 nm que actúa como portador transportando sustancias bioactivas entre células.",
+    i_p2:"<b>Alta biocompatibilidad.</b> Como su membrana y composición se asemejan a las de las células, tiene gran afinidad y puede proteger y transportar su contenido.",
+    i_p3:"<b>De origen en callo vegetal (PELN).</b> Las vesículas similares a exosomas aisladas del callo vegetal (una masa celular indiferenciada) se estudian por sus ventajas en estabilidad de suministro y seguridad frente a las de origen animal.",
+    i_p4:"<b>Casos de investigación cutánea.</b> Para las EV derivadas de callo, hay estudios que reportan inducción de proliferación en células cutáneas humanas (fibroblastos/queratinocitos) y promoción de síntesis de colágeno, entre otras mejoras en indicadores de barrera cutánea y envejecimiento.",
+    i_note:"Lo anterior resume mecanismos y resultados generales reportados en la investigación académica y no garantiza la eficacia terapéutica o médica de ningún producto específico. El texto publicitario final requiere una revisión aparte conforme a la ley cosmética y a los estándares de revisión publicitaria.",
+    pr_h2:"Y por eso — este skin booster",
+    pr_sub:"Exosoma vegetal derivado de callo de Centella",
+    pr_p:"Un skin booster diseñado desde la mirada de un ingeniero que estudió la regeneración celular. Exosomas vegetales derivados del callo de Centella, combinados con la filosofía de tecnología de administración transdérmica de BAE Lab. El resultado de resolver con tecnología propia tanto \"qué incorporar\" como \"cómo administrarlo.\"",
+    prom1:"EV de callo de Centella", prom2:"Filtro de exosomas de alta pureza", prom3:"Filosofía de diseño de administración transdérmica", prom4:"I+D Deep Science", prom5:"Capacidad registrada en SFDA",
+    src_title:"REFERENCIAS",
+    src1:"· Lista de Google Scholar del prof. Won Gyu Bae (artículos en células madre, MEC, señalización celular y administración transdérmica)",
+    src2:"· THE K BEAUTY SCIENCE, \"BAE Lab entra en Oriente Medio con un cosmético de exosomas basado en células madre vegetales\" (jun 2023): EV de callo de Centella, Exotokine, registro SFDA y la primera divulgación pública de fotos reales del <b>filtro dual micro/nano</b> de separación/purificación",
+    src3:"· THE K BEAUTY SCIENCE, \"BAE Lab llama la atención con una innovadora 'plataforma de administración transdérmica'\" (nov 2023): skin booster Rejuvenation, empresa Deep Science, Feria de Ciencia 2023",
+    src4:"· Forbes Korea, \"El CEO de BAE Lab, Won Gyu Bae — el colmillo de serpiente que cambió el paradigma de la jeringa\" (jul 2021)",
+    src5:"· Cosin Korea · KCI · NCBI (PMC): fuentes científicas generales sobre nanovesículas similares a exosomas derivadas de callo vegetal (PELN)",
+    src6:"· GP Korea, \"BAE Lab firma un MOU con Dear-U Cosmetic para cosméticos de absorción transdérmica\" (dic 2023)",
+    src_note:"El número de citas es el proporcionado por Google Scholar y varía con el tiempo. Algunos artículos muy citados son trabajos colaborativos (p. ej., en Stanford); para los temas centrales de exosomas se listan primero los estudios en que el prof. Bae es primer autor o autor correspondiente. Se recomienda usar las afirmaciones de eficacia solo tras revisión conforme a la ley cosmética.",
+    foot:"Bioingeniería bioinspirada que estudia el lenguaje de las células",
+    svg_in:"Medio de cultivo (EV + impurezas)", svg_out:"EV de alta pureza", svg_cargo:"Factores de crecimiento · citoquinas"
+  },
+  ru: {
+    hero_eyebrow:"Наука за этим skin booster",
+    hero_h1:"Там, где клетки<br>снова учатся говорить",
+    hero_sub:"Экзосомы растительного происхождения, созданные инженером,<br>изучающим язык клеток",
+    hero_intro:"Доверие к skin booster с растительными экзосомами в конечном счёте определяется тем, «кто его создал и на какой науке». Ответ — 15 лет исследований BAE Lab и профессора Вонгю Бэ: как клетки обмениваются сигналами и регенерируют и как доставить активные вещества в кожу.",
+    credo1:"PhD по биомед. инженерии · постдок",
+    credo2b:"Уровень Science",
+    credo2:"Обложечная статья в STM (2019)",
+    credo3:"Отбор на Корейской научно-технической выставке 2023",
+    credo4:"Растительная экзосома зарегистрирована в Саудовской Аравии",
+    t_h2:"От лаборатории к растительным экзосомам",
+    t_lead:"BAE Lab — это <strong>лабораторный стартап</strong>, создающий новые рынки на основе результатов государственных НИОКР (статей и патентов). Начав с технологии трансдермальной доставки, вдохновлённой клыком змеи, компания сегодня расширяется в сторону <strong>разделения, очистки и доставки растительных экзосом (внеклеточных везикул)</strong>.",
+    note_label:"Примечание:", interp_label:"Интерпретация:", claim_label:"О формулировках:", comp_label:"Внимание (соответствие рекламному закону о косметике):", acc_label:"О точности:",
+    tl1_h:"Участие в программе Seoul Campus Town",
+    tl1_p:"Представлена как одна из опор этой программы молодёжного предпринимательства (государство–вуз–бизнес).",
+    tl2_h:"Основание BAE Lab Inc. <span class=\"ev-tag\">ОСНОВАНА</span>",
+    tl2_p:"Основана как лабораторный стартап под руководством профессора Вонгю Бэ (факультет электротехники Университета Сунсиль). Стартовала как <b>проект при государственной поддержке Министерства образования, Министерства науки и ИКТ и Университета Сунсиль</b> и вошла в число успешных стартапов первого года специализированной программы.",
+    tl3_h:"Обложечная статья в Science Translational Medicine <span class=\"ev-tag\">SCIENCE</span>",
+    tl3_p:"Исследование микроиглового пластыря для доставки жидких препаратов, вдохновлённого клыком змеи, вышло как обложечная статья. (Совместно с проф. Хунъи Чжоном, UNIST)",
+    tl4_h:"Отобрана в «топ-10 результатов фундаментальных исследований, отмеченных прессой»",
+    tl4_p:"Технология микроинъекций признана флагманским результатом национальных фундаментальных исследований.",
+    tl5_h:"Успех серийного производства · запуск космецевтической линии «Dr.Bae»",
+    tl5_p:"Обеспечена система серийного производства микроструктур; начата коммерциализация как косметический бренд на основе компонентов природного происхождения.",
+    tl6_h:"Названа моделью успеха программы лабораторных стартапов Сунсиль",
+    tl6_p:"«Усилитель кожного всасывания для доставки активных веществ» BAE Lab приведён как флагманский результат.",
+    tl_exo_h:"Запуск университетского лабораторного бренда «Dr. BAE Exotokine Skinbooster» <span class=\"ev-tag\">ЭКЗОСОМА</span>",
+    tl_exo_p:"Объединив микрообработку на базе полупроводниковых процессов (фильтр) с исследованиями стволовых клеток, запустила университетский лабораторный бренд <b>«Dr. BAE Exotokine Skinbooster».</b> Отправная точка перехода к продукту, связывающему разделение/очистку экзосом с трансдермальной доставкой.",
+    tl7_h:"Растительная экзосома «Dr. BAE Exotokine Skinbooster» зарегистрирована в SFDA <span class=\"ev-tag\">ЭКЗОСОМА</span>",
+    tl7_p:"Зарегистрировала продукт на основе внеклеточных везикул (EV) каллуса центеллы в Управлении по продуктам и лекарствам Саудовской Аравии (SFDA). <b>В отличие от отраслевой практики не показывать оборудование очистки, напрямую раскрыла прессе реальные фото своего микро/нано двойного фильтра для разделения и очистки.</b>",
+    tl8_h:"Отобрана как компания «Deep Science» на Корейской научно-технической выставке 2023 <span class=\"ev-tag\">DEEP SCIENCE</span>",
+    tl8_p:"Представила платформу трансдермальной доставки и skin booster Rejuvenation; признана амбициозным предприятием на базе НИОКР.",
+    t_note:"Хронология составлена на основе открытых пресс-релизов и сведений, предоставленных компанией; часть дат и цифр приведена на момент публикации или предоставления.",
+    s_h2:"Профессор Вонгю Бэ — инженер, проектировавший регенерацию клеток",
+    s_lead:"BAE Lab начинается с исследовательского пути одного человека. Профессор Вонгю Бэ — <strong>доктор наук (PhD) по биомедицинской инженерии Сеульского национального университета</strong> и бывший <strong>постдок Стэнфордского университета</strong>; в настоящее время — профессор факультета электротехники Университета Сунсиль. Его исследования последовательно посвящены тому, «как клетки воспринимают среду, обмениваются сигналами и регенерируют ткань».",
+    p_name:"Вонгю Бэ (Won Gyu Bae)",
+    p_role:"Профессор факультета электротехники Университета Сунсиль · CEO BAE Lab Inc.",
+    p_li1:"PhD по биомедицинской инженерии, Сеульский национальный университет",
+    p_li2:"Постдок, Стэнфордский университет (диагностика/терапия кожи, Bio-MEMS)",
+    p_li3:"Научная школа покойного проф. Каб-Яна Су (SNU), классика биоинспирированной инженерии",
+    p_li4:"Ключевые журналы: <i>Science, Nature, Science Translational Medicine, Biomaterials, Biosensors &amp; Bioelectronics</i>",
+    p_li5:"Специализация: биоинспирированная инженерия · MEMS / Bio-MEMS · трансдермальная доставка лекарств",
+    dom_h3:"Четыре исследовательские опоры за 15 лет",
+    dom_sub:"Все четыре области сходятся к одному вопросу: «клетка — материал — доставка».",
+    dom1_h:"Инженерия стволовых клеток", dom1_p:"Управление структурой и функцией стволовых клеток с помощью нанопаттернов и их реализация в виде пластырей для регенерации тканей.",
+    dom2_h:"Внеклеточный матрикс (ВКМ)", dom2_p:"Индукция сигналов выравнивания, пролиферации и регенерации клеток с помощью микроструктур, имитирующих ВКМ.",
+    dom3_h:"Клеточная сигнализация", dom3_p:"Исследования, повышающие активность клеток электростимуляцией и топографическими сигналами, — это и есть язык, на котором работают экзосомы.",
+    dom4_h:"Трансдермальная доставка", dom4_p:"Доставка активных веществ за барьер кожи с помощью пластырей, вдохновлённых клыком змеи.",
+    l_h2:"Экспертиза в экзосомах не возникла за одну ночь",
+    l_lead:"Экзосома по сути — <strong>это посланник, которого клетка нагружает факторами роста и цитокинами и отправляет другим клеткам</strong>. Профессор Бэ изучает эту «межклеточную коммуникацию и регенерацию» уже более десяти лет. То есть продукт создан на уже сформированной биологической базе для работы с экзосомами.",
+    l_cap:"Ключевые исследования (Google Scholar, число цитирований)",
+    th_topic:"Тема исследования", th_jour:"Журнал", th_year:"Год", th_cite:"Цитир.",
+    l_r1:"Трансдермальный пластырь для доставки жидкостей, вдохновлённый клыком змеи <span class=\"badge\">Первый автор</span>",
+    l_r2:"Синергия электростимуляции + ВКМ-имитирующего нанопаттерна для активности клеток <span class=\"badge\">Корр. автор</span>",
+    l_r3:"ВКМ-имитирующие многомасштабные структуры, индуцирующие выравнивание/ориентацию клеток <span class=\"badge\">Первый автор</span>",
+    l_r4:"Многомасштабные пластыри со стволовыми клетками для регенерации костной ткани",
+    l_r5:"Направленная матричная нанотопография для заживления ран",
+    l_r6:"Инженерия мезенхимальных стволовых клеток (МСК) на основе графеновых нанопаттернов",
+    l_r7:"Многофункциональный «умный» пластырь, прилегающий к коже",
+    l_r8:"Масштабируемые многомасштабные паттерны по принципу иерархии природы (обзор) <span class=\"badge\">Первый автор</span>",
+    l_note:"Исследования стволовых клеток, ВКМ и клеточной сигнализации (= как работают экзосомы) и исследования трансдермальной доставки (= как доставить экзосомы в кожу) сходятся в одном учёном. Это схождение и есть научная идентичность skin booster с растительными экзосомами BAE Lab.",
+    a_h2:"От лаборатории к skin booster",
+    arc1_yr:"~ 2018 · Основа", arc1_h:"Понять клетки", arc1_p:"Исследованиями стволовых клеток, ВКМ и клеточной сигнализации установлено, как клетки обмениваются сигналами регенерации, — обеспечена биологическая база для работы с экзосомами.",
+    arc2_yr:"2018–2019 · Доставка", arc2_h:"Решить доставку", arc2_p:"Пластырь, вдохновлённый клыком змеи, опубликован на обложке <i>Science Translational Medicine</i>, — получена технология доставки активных веществ за роговой слой.",
+    arc3_yr:"2023 · Продукт", arc3_h:"Загрузить экзосому", arc3_p:"Высокоочищенные внеклеточные везикулы из растительного (центелла) каллуса в сочетании с платформой трансдермальной доставки реализованы как skin booster Rejuvenation.",
+    pi_h2:"Два вопроса, которые завершают skin booster",
+    pi_lead:"Хороший skin booster должен решать и <strong>«что вложить»</strong>, и <strong>«как доставить».</strong> BAE Lab отвечает на оба вопроса собственными технологиями.",
+    pi1_tag:"Что — активное вещество", pi1_h:"Экзосома", pi1_p:"Нановезикула 50–200 нм, которую клетки нагружают факторами роста, цитокинами и нуклеиновыми кислотами и отправляют. BAE Lab владеет <b>фильтрующей технологией, выделяющей и очищающей внеклеточные везикулы (EV) до высокой чистоты</b> из культуральной среды стволовых клеток.",
+    pi2_tag:"Как — доставка", pi2_h:"Платформа трансдермальной доставки", pi2_p:"Микроструктуры, вдохновлённые клыком змеи, мягко проходят сквозь роговой слой, чтобы активные вещества не оставались на поверхности, а доставлялись в более глубокие слои.",
+    te_h2:"Технология растительных экзосом BAE Lab",
+    te_lead:"Космецевтический бренд BAE Lab <strong>«Dr.Bae»</strong> использует в качестве ключевого сырья <strong>внеклеточные везикулы каллуса центеллы азиатской (Centella Asiatica Callus Extracellular Vesicles)</strong>. Концепция «Exotokine» объединяет экзосому и цитокин, а её состоятельность подтверждена и внешней валидацией.",
+    tc1_h:"Высокочистый экзосомный фильтр", tc1_p:"Владеет собственной фильтрующей технологией, выделяющей и очищающей внеклеточные везикулы (EV) до высокой чистоты из культуральной среды стволовых клеток и растительного каллуса.",
+    tc2_h:"EV каллуса центеллы", tc2_p:"В качестве ключевого сырья использует растительные внеклеточные везикулы из каллуса центеллы — компонента, известного дружелюбием к коже.",
+    tc3_h:"Регистрация в SFDA", tc3_p:"Зарегистрировала продукт EV на основе растительных стволовых клеток в Управлении по продуктам и лекарствам Саудовской Аравии (SFDA) — опыт выхода в зарубежный регулятор.",
+    tc4_h:"Отбор Deep Science", tc4_p:"Отобрана и представлена как амбициозное предприятие на базе НИОКР («Deep Science») на Корейской научно-технической выставке 2023.",
+    f_h2:"Исследования микрообработки полупроводников становятся экзосомным фильтром",
+    f_lead:"Самый трудный барьер в индустрии экзосом — не «создать компонент», а <strong>«насколько чисто можно выделить и очистить внеклеточные везикулы (EV)».</strong> В исследовательском пути профессора Бэ был ключ к этой задаче — <strong>микро/нано многомасштабная микрообработка на базе полупроводниковых процессов</strong>.",
+    f_cap:"Ключевые работы проф. Бэ по микрообработке, MEMS и многомасштабности (Google Scholar)",
+    f_r1:"Масштабируемые многомасштабные паттерны по принципу природы — <i>роль «иерархии»</i> <span class=\"badge\">Первый автор</span>",
+    f_r2:"Микропаттернированные 3D Si-электроды, изготовленные полупроводниковым импринтингом",
+    f_r3:"Микроструктуры, вдохновлённые клыком змеи (применение полупроводникового процесса) <span class=\"badge\">Первый автор</span>",
+    f_r4:"Многомасштабные микроструктуры металлических поверхностей электроэрозионной проволочной обработкой (WEDM) <span class=\"badge\">Первый автор</span>",
+    f_r5:"Непрерывное изготовление биоинспирированных микроструктур для roll-to-roll (УФ-отверждение)",
+    br1_lbl:"ИССЛЕДОВАНИЯ · актив", br1_h:"Микро/нано многомасштабная прецизионная обработка", br1_p:"Опыт точного проектирования и контроля структур масштаба µm–нм с помощью полупроводниковых процессов, MEMS, импринтинга и электроэрозионной обработки. Микроигла-«клык змеи» относится к той же технической школе.",
+    br2_lbl:"ПРИМЕНЕНИЕ", br2_h:"Многомасштабный фильтр для разделения/очистки экзосом", br2_p:"Применив эту прецизионную обработку к очистке EV, BAE Lab разработала собственный <b>микро/нано двойной фильтр</b>, который последовательно отсеивает всё — от крупных частиц и клеточного дебриса до мелких белков и компонентов среды.",
+    f_p1:"<b>Почему многомасштабность.</b> Чтобы оставить только EV (50–200 нм), нужно отфильтровать и более крупные частицы, и более мелкие примеси с обеих сторон. Фильтра одного размера недостаточно; ключ — конструкция, <b>располагающая мембраны разных масштабов последовательно</b>.",
+    f_p2:"<b>Сердце разделения/очистки.</b> Этот микро/нано двойной фильтр напрямую используется на этапе разделения/очистки — самом критическом в производстве сырья EV.",
+    f_p3:"<b>Ориентация на высокую чистоту.</b> Реализуется собственной фильтрующей технологией, выделяющей и очищающей EV до высокой чистоты из культуральной среды стволовых клеток и растительного каллуса.",
+    f_figcap:"Схема <b>микро/нано двойного фильтра</b> — последовательное удаление от крупных частиц к мелким примесям",
+    tr_badge:"ПРОЗРАЧНОСТЬ БРЕНДА", tr_quote:"В отличие от отрасли, не показывающей своё оборудование очистки, <b>редкий бренд, раскрывший реальный фильтр напрямую прессе.</b>", tr_h:"Бренд, уверенный в своей технологии, не скрывает свой процесс.", tr_p:"Рынок экзосом подчёркивает «высокую чистоту», но редко показывает само оборудование очистки. BAE Lab, напротив, раскрыла <b>реальный микро/нано двойной фильтр</b> — сердце своего процесса разделения/очистки — напрямую прессе (The K Beauty Science). Показать ранее невидимый процесс — это и проявление уверенности в технологии, и доказательство прозрачной технологии экзосом, к которой стремится BAE Lab.",
+    f_note:"<b>О формулировках:</b> Раскрытие фото фильтра основано на публикации от июня 2023 г. (The K Beauty Science). Выражение «редкий случай» — это описание в противопоставление распространённой отраслевой практике редко показывать оборудование очистки, и относится к самому факту раскрытия, а не к эффективности продукта. Итоговый рекламный текст рекомендуется отдельно проверить на соответствие закону о косметике и стандартам рекламной экспертизы.",
+    i_h2:"Что такое растительная экзосома?",
+    i_p1:"<b>Клеточный посланник нанометрового размера.</b> Экзосома — везикула с фосфолипидной двойной мембраной размером около 50–200 нм, выступающая переносчиком биоактивных веществ между клетками.",
+    i_p2:"<b>Высокая биосовместимость.</b> Поскольку её мембрана и состав схожи с клеточными, она обладает высоким сродством и способна защищать и переносить своё содержимое.",
+    i_p3:"<b>Из растительного каллуса (PELN).</b> Экзосомоподобные везикулы, выделенные из растительного каллуса (недифференцированной клеточной массы), изучаются за преимущества в стабильности поставок и безопасности по сравнению с источниками животного происхождения.",
+    i_p4:"<b>Примеры кожных исследований.</b> Для EV из каллуса в исследованиях отмечались индукция пролиферации клеток кожи человека (фибробластов/кератиноцитов) и стимуляция синтеза коллагена, а также другие улучшения показателей кожного барьера и старения.",
+    i_note:"Изложенное выше обобщает общие механизмы и результаты, описанные в академических исследованиях, и не гарантирует терапевтическую или медицинскую эффективность какого-либо конкретного продукта. Итоговый рекламный текст требует отдельной проверки на соответствие закону о косметике и стандартам рекламной экспертизы.",
+    pr_h2:"И поэтому — этот skin booster",
+    pr_sub:"Растительная экзосома из каллуса центеллы",
+    pr_p:"Skin booster, спроектированный глазами инженера, изучавшего регенерацию клеток. Растительные экзосомы из каллуса центеллы в сочетании с философией технологии трансдермальной доставки BAE Lab. Результат решения собственными технологиями и вопроса «что вложить», и вопроса «как доставить».",
+    prom1:"EV каллуса центеллы", prom2:"Высокочистый экзосомный фильтр", prom3:"Философия дизайна трансдермальной доставки", prom4:"НИОКР Deep Science", prom5:"Технология с регистрацией SFDA",
+    src_title:"ИСТОЧНИКИ",
+    src1:"· Список Google Scholar проф. Вонгю Бэ (статьи по стволовым клеткам, ВКМ, клеточной сигнализации и трансдермальной доставке)",
+    src2:"· THE K BEAUTY SCIENCE, «BAE Lab выходит на Ближний Восток с косметикой-экзосомой на основе растительных стволовых клеток» (июнь 2023): EV каллуса центеллы, Exotokine, регистрация SFDA и первое публичное раскрытие реальных фото <b>микро/нано двойного фильтра</b> для разделения/очистки",
+    src3:"· THE K BEAUTY SCIENCE, «BAE Lab привлекает внимание инновационной „платформой трансдермальной доставки“» (ноябрь 2023): skin booster Rejuvenation, компания Deep Science, выставка 2023",
+    src4:"· Forbes Korea, «CEO BAE Lab Вонгю Бэ — клык змеи, изменивший парадигму шприца» (июль 2021)",
+    src5:"· Cosin Korea · KCI · NCBI (PMC): общенаучные источники о экзосомоподобных нановезикулах растительного каллуса (PELN)",
+    src6:"· GP Korea, «BAE Lab подписала MOU с Dear-U Cosmetic по косметике трансдермального всасывания» (декабрь 2023)",
+    src_note:"Число цитирований приводится по данным Google Scholar и меняется со временем. Часть высокоцитируемых статей — совместные работы (например, в Стэнфорде); по ключевым темам экзосом сначала указаны работы, где проф. Бэ — первый или корреспондирующий автор. Формулировки об эффективности продукта рекомендуется использовать только после проверки по закону о косметике.",
+    foot:"Биоинспирированная биоинженерия, изучающая язык клеток",
+    svg_in:"Культуральная среда (EV + примеси)", svg_out:"Высокочистые EV", svg_cargo:"Факторы роста · цитокины"
+  }
+};
+
+const TITLES = {
+  ko:"배랩 · 배원규 — 식물성 엑소좀 스킨부스터의 과학",
+  en:"BAE Lab · Won Gyu Bae — The Science of the Plant-Exosome Skin Booster",
+  es:"BAE Lab · Won Gyu Bae — La ciencia del skin booster de exosomas vegetales",
+  ru:"BAE Lab · Вонгю Бэ — Наука skin booster с растительными экзосомами"
+};
+
+const orig = {};      // captured Korean innerHTML
+const origSvg = {};   // captured Korean SVG text
+document.querySelectorAll('[data-i18n]').forEach(function(el){
+  var k = el.getAttribute('data-i18n');
+  if(!(k in orig)) orig[k] = el.innerHTML;
+});
+document.querySelectorAll('[data-i18n-svg]').forEach(function(el){
+  var k = el.getAttribute('data-i18n-svg');
+  if(!(k in origSvg)) origSvg[k] = el.textContent;
+});
+
+function applyLang(lang){
+  var dict = I18N[lang];
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k = el.getAttribute('data-i18n');
+    if(lang === 'ko'){ el.innerHTML = orig[k]; }
+    else if(dict && dict[k] !== undefined){ el.innerHTML = dict[k]; }
+    else { el.innerHTML = orig[k]; }
+  });
+  document.querySelectorAll('[data-i18n-svg]').forEach(function(el){
+    var k = el.getAttribute('data-i18n-svg');
+    if(lang === 'ko'){ el.textContent = origSvg[k]; }
+    else if(dict && dict[k] !== undefined){ el.textContent = dict[k]; }
+    else { el.textContent = origSvg[k]; }
+  });
+  document.documentElement.lang = lang;
+  document.title = TITLES[lang] || TITLES.ko;
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+  });
+}
+</script>
+</body>
+</html>
