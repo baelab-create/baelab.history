@@ -99,3 +99,15 @@
 }
 @media(max-width:360px){.product-gallery .product-card{grid-template-columns:85px minmax(0,1fr)}.product-copy{padding:18px 14px}.product-copy h3{font-size:20px}.product-shot img{max-width:62px}}
 @media print{.product-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.product-gallery .product-card{display:flex}.product-shot{height:150px}.product-shot img{height:115px}.product-copy{padding:16px}.product-copy h3{font-size:17px}.product-copy p{font-size:11px}.product-copy>b,.product-size{font-size:10px}.care-gallery{break-inside:avoid;grid-template-columns:1fr 1.55fr;gap:20px}.care-gallery figcaption b{font-size:16px}.care-gallery figcaption span{font-size:11px}.cream-brochure{break-before:page}.cream-brochure>img{max-width:600px}}
+
+/* Lead with published research and the products it became. */
+.journal-kicker{margin-bottom:24px;color:var(--blue)}
+.journal-kicker>i{display:block;font-family:Georgia,serif;font-size:38px;font-weight:700;line-height:1.1;font-style:normal;letter-spacing:-.025em}
+.journal-kicker>span{display:block;margin-top:7px;font-size:14px;font-weight:600;line-height:1.5;letter-spacing:.01em}
+.platform-note{padding:25px 30px;background:#eef6f8;border-left:3px solid var(--blue);margin:0 0 32px}
+.platform-note>b{display:block;color:var(--ink);font-size:22px;line-height:1.5;margin-bottom:11px;word-break:keep-all}
+.platform-note p{font-size:16px;line-height:1.85;max-width:1000px}
+.platform-note strong{color:var(--ink);font-weight:700}
+.nobel-hook{background:#f5f6f8;border-left-color:#b79b65}
+@media(max-width:760px){.journal-kicker{margin-bottom:20px}.journal-kicker>i{font-size:33px}.journal-kicker>span{font-size:13px}.research-heading h2{font-size:28px;word-break:keep-all}.platform-note{padding:22px 21px;margin-bottom:25px}.platform-note>b{font-size:20px}.platform-note p{font-size:16px;line-height:1.8}.credentials li{font-size:14px}}
+@media print{.journal-kicker{margin-bottom:16px}.journal-kicker>i{font-size:28px}.journal-kicker>span{font-size:11px}.platform-note{break-inside:avoid;padding:18px;margin-bottom:24px}.platform-note>b{font-size:17px}.platform-note p{font-size:11px}}
