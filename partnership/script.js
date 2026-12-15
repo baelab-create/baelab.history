@@ -4,7 +4,10 @@
   const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
   const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
   const ids = new Set(panels.map(panel => panel.id));
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const tabBar = document.querySelector('.tab-bar');
+  const updateTabBarHeight = () => document.documentElement.style.setProperty('--tab-bar-height', tabBar.offsetHeight + 'px');
+  updateTabBarHeight();
+  new ResizeObserver(updateTabBarHeight).observe(tabBar);
   const selectedId = () => tabs.find(tab => tab.getAttribute('aria-selected') === 'true').getAttribute('aria-controls');
   function selectTab(id, { updateHash = false, scroll = false, focus = false } = {}) {
     if (!ids.has(id)) return;
@@ -16,11 +19,9 @@
     });
     panels.forEach(panel => { panel.hidden = panel.id !== id; });
     if (updateHash && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
-    if (scroll) document.getElementById('explore').scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
-    if (scroll || focus) {
-      const active = document.getElementById('tab-' + id);
-      const container = active.parentElement;
-      container.scrollTo({ left: active.offsetLeft - container.offsetLeft - (container.clientWidth - active.offsetWidth) / 2, behavior: reduced.matches ? 'auto' : 'smooth' });
+    if (scroll) {
+      const top = document.getElementById('explore').getBoundingClientRect().top + window.scrollY - tabBar.offsetHeight - 12;
+      window.scrollTo({ top, behavior: 'instant' });
     }
   }
   tabs.forEach((tab, index) => {
@@ -31,7 +32,7 @@
       if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
       if (event.key === 'Home') next = 0;
       if (event.key === 'End') next = tabs.length - 1;
-      if (next !== undefined) { event.preventDefault(); selectTab(tabs[next].getAttribute('aria-controls'), { updateHash: true, focus: true }); }
+      if (next !== undefined) { event.preventDefault(); selectTab(tabs[next].getAttribute('aria-controls'), { updateHash: true, focus: true, scroll: true }); }
     });
   });
   document.querySelectorAll('[data-tab-link]').forEach(link => link.addEventListener('click', event => {
@@ -45,7 +46,7 @@
   window.addEventListener('hashchange', onHashChange);
   const initialId = location.hash.slice(1);
   selectTab(ids.has(initialId) ? initialId : 'about');
-  if (ids.has(initialId)) requestAnimationFrame(() => selectTab(initialId, { scroll: true }));
+  if (ids.has(initialId)) window.addEventListener('load', () => selectTab(initialId, { scroll: true }), { once: true });
   const canonical = 'https://baelab-create.github.io/baelab.history/partnership/';
   let toastTimer;
   const toast = document.getElementById('toast');
