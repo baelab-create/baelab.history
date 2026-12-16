@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  </script>
   <title>닥터배 · 배랩 | 연구를 제품으로, 파트너와 더 넓은 세계로</title>
   <meta name="description" content="자체 식물성 엑소좀 원료 개발 기술로 엑소토카인 블루·블랙·토코포르테를 상용화한 배랩. 국내 메디컬 에스테틱 1,700곳 공급과 유럽·러시아 수출, 연구에서 제품으로 이어지는 기술을 소개합니다.">
   <meta property="og:type" content="website">
@@ -138,6 +142,6 @@
   <footer class="wrap"><div class="footer-top"><div><b>Dr.BAE · BAE LAB</b><p>연구를 제품으로. 제품을 새로운 가능성으로.</p></div><button type="button" id="print-button">전체 소개 인쇄 / PDF 저장</button></div><div class="footer-bottom"><span>파트너십 소개 · 2026.12</span><span>연구·보도 출처는 각 항목에서 확인할 수 있습니다.</span><a href="#top">처음으로</a></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <dialog id="share-dialog"><form method="dialog"><button class="dialog-close" aria-label="닫기">닫기</button><h2>소개 링크 공유</h2><p>아래 링크를 복사해 전달해 주세요.</p><input id="share-url" aria-label="공유할 소개 페이지 주소" readonly><button class="button primary">확인</button></form></dialog>
-  <script src="script.js?v=20261215-mobile-tabs"></script>
+  <script src="script.js?v=20261216-tab-start"></script>
 </body>
 </html>
