@@ -18,6 +18,31 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='20' fill='%23102f41'/%3E%3Ctext x='40' y='55' text-anchor='middle' fill='white' font-family='Georgia' font-size='49'%3EB%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="style.css?v=20261215-research-products">
+  <style>
+    .global-feed{margin-top:38px}
+    .global-feed-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:19px}
+    .global-feed-head .eyebrow{margin:0 0 8px}
+    .global-feed-head h3{font-size:clamp(21px,2.2vw,28px);line-height:1.35}
+    .global-feed-head a{display:inline-flex;align-items:center;gap:7px;color:var(--blue);font-size:15px;font-weight:650}
+    .global-feed-head a:hover,.event-viewer a:hover{text-decoration:underline}
+    .global-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+    .global-tiles :is(a,button){display:block;width:100%;border:0;padding:0;aspect-ratio:1;overflow:hidden;background:var(--pale);border-radius:3px;cursor:zoom-in}
+    .global-tiles img{width:100%;height:100%;object-fit:cover;transition:transform .28s ease}
+    @media(hover:hover) and (prefers-reduced-motion:no-preference){.global-tiles :is(a,button):hover img{transform:scale(1.055)}}
+    @media(max-width:900px){.global-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}}
+    @media(max-width:600px){.global-feed{margin-top:28px}.global-feed-head{margin-bottom:14px;gap:8px}.global-feed-head a{font-size:14px}.global-tiles{gap:3px}.global-feed-head .eyebrow{margin-bottom:6px}}
+    .event-viewer{width:min(94vw,820px);padding:0;max-height:96dvh;max-width:none;border:0;border-radius:var(--radius);color:white;background:#0a222f}
+    .event-viewer::backdrop{background:rgba(3,17,25,.86)}
+    html:has(.event-viewer[open]){overflow:hidden}
+    .event-viewer img{width:100%;height:min(72vh,760px);height:min(72dvh,760px);object-fit:contain;background:#081b25;touch-action:pan-y pinch-zoom}
+    .event-tools{display:flex;align-items:center;gap:4px;padding:6px 10px;font-size:14px;font-weight:600}
+    .event-tools a{margin-right:auto;padding:8px 4px}
+    .event-tools span{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .event-tools button{border:0;background:none;color:white;width:42px;height:44px;line-height:1;font:inherit;font-size:26px;display:grid;place-content:center;padding:0;border-radius:4px}
+    .event-tools button:hover{background:#254758}
+    @media(max-width:420px){.event-tools{font-size:12px;gap:0;padding:4px}.event-tools button{width:39px}}
+    @media print{.global-feed{margin-top:16px;break-inside:avoid}.global-feed-head{margin-bottom:10px}.global-feed-head h3{font-size:17px}.global-feed-head a{font-size:11px}.global-tiles{grid-template-columns:repeat(6,1fr);gap:3px}.event-viewer{display:none!important}}
+  </style>
 </head>
 <body>
   <a class="skip" href="#explore">본문으로 이동</a>
@@ -61,6 +86,34 @@
     <section class="market-achievement wrap" aria-labelledby="market-title">
       <div class="market-heading"><div><p class="eyebrow">OUR TECHNOLOGY, IN THE MARKET</p><h2 id="market-title">자체 원료 기술에서,<br>국내외 현장의 제품으로.</h2></div><div><p>배랩은 <strong>자체 식물성 엑소좀 원료 개발 기술</strong>을 바탕으로<br class="desktop-only"> 엑소토카인 블루·블랙·토코포르테를 상용화했습니다.</p><a class="text-link" href="#lineup" data-tab-link="lineup">엑소토카인 라인업 보기</a></div></div>
       <div class="market-metrics"><div><span>CORE TECHNOLOGY</span><strong>자체 원료 개발</strong><p>식물성 엑소좀 기술 기반 제품 상용화</p></div><div><span>DOMESTIC NETWORK</span><strong class="market-number">1,700<span>곳</span></strong><p>국내 메디컬 에스테틱 공급</p></div><div><span>GLOBAL EXPORT</span><strong>유럽 · 러시아</strong><p>엑소토카인 라인업 수출 중</p></div></div>
+      <section class="global-feed" aria-labelledby="global-feed-title">
+        <div class="global-feed-head">
+          <div><p class="eyebrow">GLOBAL PARTNERS</p><h3 id="global-feed-title">해외 파트너가 소개하는 엑소토카인</h3></div>
+          <a href="https://www.instagram.com/dr.bae_medical/" target="_blank" rel="noopener noreferrer" aria-label="닥터배 인스타그램 @dr.bae_medical (새 창)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"/></svg>@dr.bae_medical <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="global-tiles">
+          <a href="https://www.instagram.com/exotokine.ru/p/DVxxbGujIAY/?img_index=6" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" width="751" height="1000" style="object-position:50% 8%" src="assets/exotokine-event-19406.webp" alt="엑소토카인 전시 부스에서 제품 안내 자료를 소개하는 현지 파트너"></a>
+          <a href="https://www.instagram.com/exotokine.ru/p/DVYBeNJjAcY/?img_index=1" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" width="1000" height="666" style="object-position:50% 50%" src="assets/exotokine-event-19801.webp" alt="대형 제품 모형과 함께한 모스크바 행사 참가자들"></a>
+          <a href="https://www.instagram.com/exotokine.ru/p/DWss4phjMYR/?img_index=1" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" width="855" height="571" style="object-position:47% 50%" src="assets/exotokine-event-17201.webp" alt="모스크바 전시 부스에서 엑소토카인을 설명하는 모습"></a>
+          <a href="https://www.instagram.com/exotokine.ru/p/DVxxbGujIAY/?img_index=3" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" width="751" height="1000" style="object-position:50% 12%" src="assets/exotokine-event-19403.webp" alt="행사 테이블에 전시된 엑소토카인과 피디로엔"></a>
+          <a href="https://www.instagram.com/exotokine.ru/p/DQZN-ZvDANG/?img_index=5" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" width="750" height="1000" style="object-position:50% 22%" src="assets/exotokine-event-33105.webp" alt="엑소토카인 제품을 들어 보이는 행사 참가자"></a>
+          <a href="https://www.instagram.com/exotokine.ru/p/DVxxbGujIAY/?img_index=8" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" width="755" height="1000" style="object-position:50% 0" src="assets/exotokine-event-19408.webp" alt="모스크바 행사에 함께한 엑소토카인 팀"></a>
+          <a href="https://www.instagram.com/exotokine.ru/p/DQZN-ZvDANG/?img_index=4" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" width="750" height="1000" style="object-position:50% 49%" src="assets/exotokine-event-33104.webp" alt="닥터배 제품을 들고 기념 촬영하는 두 참가자"></a>
+          <a href="https://www.instagram.com/exotokine.ru/p/DVxxbGujIAY/?img_index=14" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" width="751" height="1000" style="object-position:50% 15%" src="assets/exotokine-event-19414.webp" alt="방문객에게 제품을 직접 보여 주는 상담 현장"></a>
+          <a href="https://www.instagram.com/exotokine.ru/p/DVYBeNJjAcY/?img_index=11" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" width="1000" height="666" style="object-position:50% 50%" src="assets/exotokine-event-19811.webp" alt="현지 행사에서 선보인 닥터배 제품 라인업"></a>
+          <a href="https://www.instagram.com/exotokine.ru/p/DVxxbGujIAY/?img_index=13" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" width="751" height="1000" style="object-position:50% 20%" src="assets/exotokine-event-19413.webp" alt="엑소토카인 부스에서 진행하는 개별 상담"></a>
+          <a href="https://www.instagram.com/exotokine.ru/p/DQZN-ZvDANG/?img_index=1" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" width="750" height="1000" style="object-position:50% 24%" src="assets/exotokine-event-33101.webp" alt="엑소토카인 전시 공간에서 제품을 소개하는 참가자"></a>
+          <a href="https://www.instagram.com/exotokine.ru/p/DVYBeNJjAcY/?img_index=2" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" width="1000" height="666" style="object-position:42% 50%" src="assets/exotokine-event-19802.webp" alt="모스크바 행사에서 제품을 들어 보이는 현지 파트너"></a>
+        </div>
+        <dialog class="event-viewer" aria-label="해외 행사 사진 크게 보기">
+          <img alt="">
+          <div class="event-tools">
+            <a target="_blank" rel="noopener noreferrer">Instagram 원본 보기 ↗</a>
+            <span aria-live="polite"></span>
+            <button type="button" aria-label="이전 사진">‹</button><button type="button" aria-label="다음 사진">›</button><button type="button" aria-label="사진 닫기" autofocus>×</button>
+          </div>
+        </dialog>
+      </section>
     </section>
 
     <section class="research-bridge wrap" aria-labelledby="bridge-title">
@@ -143,5 +196,48 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <dialog id="share-dialog"><form method="dialog"><button class="dialog-close" aria-label="닫기">닫기</button><h2>소개 링크 공유</h2><p>아래 링크를 복사해 전달해 주세요.</p><input id="share-url" aria-label="공유할 소개 페이지 주소" readonly><button class="button primary">확인</button></form></dialog>
   <script src="script.js?v=20261216-tab-start"></script>
+  <script>
+    (() => {
+      const viewer = document.querySelector('.event-viewer');
+      if (!viewer || !viewer.showModal) return;
+      const shots = [...document.querySelectorAll('.global-tiles a')];
+      const photo = viewer.querySelector('img');
+      const [prev, next, close] = viewer.querySelectorAll('button');
+      let index = 0, start;
+      function show(n) {
+        index = (n + shots.length) % shots.length;
+        const tile = shots[index], image = tile.querySelector('img');
+        photo.alt = image.alt;
+        photo.src = image.src;
+        viewer.querySelector('a').href = tile.dataset.post;
+        viewer.querySelector('span').textContent = (index + 1) + ' / ' + shots.length;
+      }
+      shots.forEach((tile, i) => {
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.setAttribute('aria-haspopup', 'dialog');
+        trigger.append(tile.querySelector('img'));
+        tile.replaceWith(trigger);
+        trigger.addEventListener('click', () => { show(i); viewer.showModal(); });
+        shots[i] = trigger;
+        trigger.dataset.post = tile.href;
+      });
+      prev.onclick = () => show(index - 1);
+      next.onclick = () => show(index + 1);
+      close.onclick = () => viewer.close();
+      viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+      viewer.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') show(index - 1);
+        if (e.key === 'ArrowRight') show(index + 1);
+      });
+      photo.addEventListener('touchstart', e => { start = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
+      photo.addEventListener('touchend', e => {
+        if (!start) return;
+        const end = e.changedTouches[0], dx = end.clientX - start.clientX;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(end.clientY - start.clientY)) show(index + (dx < 0 ? 1 : -1));
+        start = null;
+      });
+    })();
+  </script>
 </body>
 </html>
