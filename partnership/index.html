@@ -43,6 +43,24 @@
     @media(max-width:420px){.event-tools{font-size:12px;gap:0;padding:4px}.event-tools button{width:39px}}
     @media print{.global-feed{margin-top:16px;break-inside:avoid}.global-feed-head{margin-bottom:10px}.global-feed-head h3{font-size:17px}.global-feed-head a{font-size:11px}.global-tiles{grid-template-columns:repeat(6,1fr);gap:3px}.event-viewer{display:none!important}}
   </style>
+  <style>
+    .bosa-row .press-date,.bosa-feature header strong{font-family:Batang,'AppleMyungjo','Noto Serif KR',serif;font-weight:800;letter-spacing:-.055em;color:var(--ink)}
+    .bosa-row .press-date>span{letter-spacing:0}
+    .bosa-feature{margin-top:42px;padding:34px 0;display:grid;grid-template-columns:24% minmax(0,1fr);align-items:start;border-top:3px solid var(--ink);border-bottom:1px solid var(--line);break-inside:avoid}
+    .bosa-feature header{padding:2px 18px 8px 0}
+    .bosa-feature .eyebrow{letter-spacing:.045em;margin-bottom:12px;font-size:14px}
+    .bosa-feature header strong{display:block;font-size:clamp(36px,4vw,52px);line-height:1.2}
+    .bosa-feature header span{display:block;color:var(--muted);font-size:14px;margin-top:15px;white-space:nowrap}
+    .bosa-story{padding-left:clamp(24px,4vw,54px);border-left:1px solid var(--line)}
+    .bosa-story h3{font-size:clamp(23px,2.2vw,30px);line-height:1.4;margin-bottom:15px;text-wrap:balance}
+    .bosa-story h3 a:hover,.bosa-story .text-link:first-child{color:var(--blue)}
+    .bosa-story p:not(.eyebrow){font-size:16px;line-height:1.8;margin-top:6px}
+    .bosa-story p strong{color:var(--ink)}
+    .bosa-links{display:flex;gap:12px 24px;flex-wrap:wrap;margin-top:20px}
+    .bosa-story small{display:block;color:var(--muted);font-size:13px;line-height:1.65;margin-top:18px}
+    @media(max-width:780px){.bosa-row .press-date{font-size:18px;white-space:nowrap}.bosa-feature{grid-template-columns:1fr;margin-top:30px;padding:20px 0 24px}.bosa-feature header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 16px;border-bottom:1px solid var(--line)}.bosa-feature header .eyebrow{display:none}.bosa-feature header strong{font-size:32px}.bosa-feature header span{font-size:12px;margin:0}.bosa-story{padding:18px 0 0;border:none}.bosa-feature .eyebrow{font-size:13px;margin-bottom:8px}.bosa-story p:not(.eyebrow){font-size:15px}.bosa-links{column-gap:16px}.bosa-links .text-link{font-size:14px}}
+    @media print{.bosa-feature{grid-template-columns:25% 1fr;padding:18px 0;margin-top:25px}.bosa-feature header{display:block;border:none}.bosa-feature header strong{font-size:28px}.bosa-feature header span,.bosa-story small{font-size:10px}.bosa-story{padding:0 0 0 18px}.bosa-story h3{font-size:19px}.bosa-story p:not(.eyebrow),.bosa-feature .eyebrow,.bosa-links .text-link{font-size:12px}.bosa-links,.bosa-story small{margin-top:9px}}
+  </style>
 </head>
 <body>
   <a class="skip" href="#explore">본문으로 이동</a>
@@ -135,6 +153,7 @@
         <div class="brand-pillars"><article><span>원료를 연구하다</span><h3>자체 식물성 엑소좀</h3><p>자체 원료 개발 기술로 엑소토카인 블루·블랙·토코포르테를 상용화해 국내외 전문 케어 현장에 공급합니다.</p></article><article><span>전달을 설계하다</span><h3>마이크로젝션</h3><p>미세구조·전달 연구를 바탕으로 디바이스와 크림까지 제품화합니다.</p></article><article><span>신호를 제품으로 잇다</span><h3>마이크로커런트</h3><p>생체모사 신호 연구의 경험을 전문 케어용 미세전류 디바이스로 연결합니다.</p></article></div>
         <section class="press" aria-labelledby="press-title"><div class="section-heading compact"><div><p class="eyebrow">IN THE SPOTLIGHT</p><h3 id="press-title">연구와 시장이 함께 주목한 배랩</h3></div><span class="small-label">기사·공식 자료에서 직접 확인</span></div>
           <a class="press-row" href="http://ee.ssu.ac.kr/sub/sub05_01.php?mode=view&amp;idx=246" target="_blank" rel="noopener noreferrer"><span class="press-date">2026<span>숭실대 전기공학부</span></span><div><b>노벨생리의학상 수상자와의 Science 공동연구</b><p>2015년 스탠퍼드에서 시작된 배원규 교수와 Karl Deisseroth 교수의 피부 감각 연구 이야기.</p></div><span class="read-label">공식 글 읽기</span></a>
+          <a class="press-row bosa-row" href="https://www.bosa.co.kr/news/articleView.html?idxno=2133420" target="_blank" rel="noopener noreferrer"><span class="press-date">의학신문<span>2020.09.01</span></span><div><b>마이크로커런트의 바탕이 된 생체모사 전기자극 연구</b><p>의학신문이 배원규 교수 연구팀의 피부 세포 실험을 소개했습니다.</p></div><span class="read-label">기사 읽기</span></a>
           <a class="press-row" href="https://alumnus.ssu.ac.kr/cmnt/45472/boardInfo.do?bidx=979220" target="_blank" rel="noopener noreferrer"><span class="press-date">2024<span>숭실대학교</span></span><div><b>국립중앙과학관 특별전에 소개된 자연모사 연구</b><p>독사 어금니 모사 마이크로니들 연구가 자연모사기술의 응용 사례로 전시됐습니다.</p></div><span class="read-label">소식 읽기</span></a>
           <a class="press-row" href="https://scatch.ssu.ac.kr/뉴스센터/주요뉴스/?slug=숭실대-배원규-교수-2019년-언론이-주목한-기초연구지" target="_blank" rel="noopener noreferrer"><span class="press-date">2019<span>한국연구재단 선정</span></span><div><b>언론이 주목한 기초연구지원 성과 10건에 선정</b><p>독사 어금니에서 착안한 액상 전달 연구로 주목받았습니다. 대학 발표: 2020년 1월.</p></div><span class="read-label">성과 읽기</span></a>
           <a class="press-row" href="https://www.joongang.co.kr/article/25463026" target="_blank" rel="noopener noreferrer"><span class="press-date">2026<span>중앙일보</span></span><div><b>해외 협력 소식: 카자흐스탄 파트너십</b><p>Noble Derma Alliance와 MOU 체결. 전문가용 제품 공급·유통 확대와 교육·기술 교류를 추진합니다.</p></div><span class="read-label">기사 읽기</span></a>
@@ -183,6 +202,17 @@
         <div class="section-heading research-heading"><div><p class="journal-kicker"><i>Science</i><span>2015 공동연구 · 노벨상 수상 공동저자</span></p><h2>Science 공동연구에서,<br>더마커런트 상용화까지.</h2></div><p>노벨 생리의학상 수상자와 함께한 연구.<br>피부 감각·신경세포 연구의 경험과 기술을<br>실제 미세전류 제품으로 이어갔습니다.</p></div>
         <div class="platform-note nobel-hook"><b>Science 공동연구. 공동저자의 노벨상 수상. 그리고 제품화.</b><p>배원규 교수와 2015년 <i>Science</i> 논문에 공동저자로 참여한 <strong>Karl Deisseroth 교수는 2026년 노벨 생리의학상을 수상</strong>했습니다. 배랩은 피부 감각·신경세포 연구의 경험과 기술을 <strong>마이크로커런트 제품 ‘더마커런트’로 상용화</strong>했습니다.</p></div>
         <div class="current-grid"><div class="current-stage"><span class="stage-label">DR.BAE<br>DERMACURRENT</span><img src="assets/microcurrent.png" alt="닥터배 마이크로커런트 디바이스 더마커런트" loading="lazy"><span class="stage-bottom">BIO-INSPIRED MICROCURRENT</span></div><div class="current-copy"><p class="eyebrow">RESEARCH INTO A PRODUCT</p><h3>생체신호를 이해하고,<br>제품의 신호를 설계하다.</h3><p>배원규 교수가 참여한 2015년 Science 연구는 피부가 압력을 감지하고 신경계에 신호를 전달하는 방식에서 아이디어를 얻었습니다.</p><p>이후 생체모사 전기자극과 세포 환경 연구로 이어졌고, 배랩은 이러한 연구 경험과 기술을 닥터배의 미세전류 디바이스로 상용화했습니다.</p><div class="chips"><span>자연모사 미세전류</span><span>전문가용 디바이스</span><span>더마커런트</span></div></div></div>
+        <article class="bosa-feature" aria-labelledby="bosa-headline">
+          <header><p class="eyebrow">국내 언론 보도</p><strong>의학신문</strong><span><time datetime="2020-09-01">2020.09.01</time> · 안치영 기자</span></header>
+          <div class="bosa-story">
+            <p class="eyebrow">마이크로커런트 원천기술 연구</p>
+            <h3 id="bosa-headline"><a href="https://www.bosa.co.kr/news/articleView.html?idxno=2133420" target="_blank" rel="noopener noreferrer">“생체 모방 전기 자극, 피부 세포 재생 촉진한다”</a></h3>
+            <p>의학신문은 <strong>배원규 교수가 교신저자로 참여한 연구</strong>를 소개했습니다. 연구진은 우리 몸의 전기 신호를 본뜬 자극과 일반 전기 자극을 각각 가해 피부 세포의 반응을 비교했습니다.</p>
+            <p>이 연구는 국제학술지 <i lang="en">Biosensors and Bioelectronics</i>에 실렸습니다.</p>
+            <div class="bosa-links"><a class="text-link" href="https://www.bosa.co.kr/news/articleView.html?idxno=2133420" target="_blank" rel="noopener noreferrer">의학신문 기사 읽기 <span aria-hidden="true">↗</span></a><a class="text-link" href="https://pubmed.ncbi.nlm.nih.gov/32823208/" target="_blank" rel="noopener noreferrer">논문 보기 · PubMed <span aria-hidden="true">↗</span></a></div>
+            <small>기사에서 다룬 실험은 피부 세포를 대상으로 한 기초연구로, 더마커런트 완제품의 인체 효능시험과는 구분됩니다.</small>
+          </div>
+        </article>
         <article class="nobel-feature"><div class="nobel-year"><span>CO-AUTHOR CONNECTION</span><strong>2015<br><i>2026</i></strong></div><div><p class="eyebrow">SCIENCE · INTERNATIONAL COLLABORATION</p><h3>노벨 생리의학상 수상자와<br>같은 Science 논문의 공동저자.</h3><p>배원규 교수와 스탠퍼드 <b>Karl Deisseroth(칼 다이서로스)</b> 교수는 2015년 <i>A skin-inspired organic digital mechanoreceptor</i> 논문에 공동저자로 참여했습니다.</p><p>Deisseroth 교수는 광유전학 발전에 기여한 공로로 <b>2026년 노벨 생리의학상</b>을 Peter Hegemann, Georg Nagel과 공동수상했습니다.</p><div class="inline-actions"><a href="http://ee.ssu.ac.kr/sub/sub05_01.php?mode=view&amp;idx=246" target="_blank" rel="noopener noreferrer">숭실대 공식 소개</a><a href="https://med.stanford.edu/news/all-news/2026/10/deisseroth-nobel-prize.html" target="_blank" rel="noopener noreferrer">Stanford 수상 발표</a></div></div></article>
         <div class="time-story"><figure><img src="assets/time-research-visual.png" alt="배랩이 제작한 더마커런트와 TIME 연구 보도 콘셉트 이미지" loading="lazy" width="4096" height="4096"><figcaption>배랩 제작 연출 이미지 · 실제 TIME 지면이 아닙니다.<br>이미지 속 기기는 마이크로커런트 제품 ‘더마커런트’입니다.</figcaption></figure><div><p class="eyebrow">INTERNATIONAL MEDIA · TIME, 2015</p><h3>TIME이 소개한 피부 감각 연구,<br>그 연구에 함께한 배원규 교수.</h3><p>TIME은 2015년 10월 15일, 압력을 감지해 신경세포로 신호를 전달하는 인공 피부 연구를 소개했습니다. 배원규 교수와 Karl Deisseroth 교수가 공동저자로 참여한 Science 연구입니다.</p><p>국제 학술지와 세계적인 매체가 주목한 연구 경험. 배랩은 이 경험을 제품 개발로 이어가며 자체적인 상용화의 길을 만들어 왔습니다.</p><a class="text-link" href="https://time.com/4074873/artificial-skin-prosthetic/" target="_blank" rel="noopener noreferrer">TIME 원문 기사 보기 · 2015.10.15</a><p class="fine-print">TIME 보도는 2015년 기초연구에 관한 것입니다. 노벨상 수상은 공동저자 Deisseroth 교수의 광유전학 업적에 대한 2026년 수상이며, 제품에 대한 TIME의 추천·인증을 의미하지 않습니다.</p></div></div>
         <div class="research-papers"><a href="https://pubmed.ncbi.nlm.nih.gov/26472906/" target="_blank" rel="noopener noreferrer"><span>2015 · SCIENCE</span><b>피부 감각과 신경 인터페이스 연구</b><p>압력을 전기 신호로 바꾸고, 빛을 통해 신경세포 반응으로 연결한 기초연구.</p><small>DOI 10.1126/science.aaa9306</small></a><a href="https://pubmed.ncbi.nlm.nih.gov/32823208/" target="_blank" rel="noopener noreferrer"><span>2020 · BIOSENSORS AND BIOELECTRONICS</span><b>생체모사 전기자극과 세포 환경 연구</b><p>생체모사 전기자극과 세포외기질 모사 나노패턴을 함께 살펴본 후속 연구.</p><small>DOI 10.1016/j.bios.2020.112470</small></a></div>
